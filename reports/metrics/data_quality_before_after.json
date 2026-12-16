@@ -1,0 +1,143 @@
+{
+  "before": {
+    "rows": 119390,
+    "columns": 32,
+    "missing_cells_by_column": {
+      "children": 4,
+      "country": 488,
+      "agent": 16340,
+      "company": 112593
+    },
+    "exact_duplicate_rows": 31994,
+    "negative_adr": 1,
+    "zero_guest_bookings": 180,
+    "zero_night_bookings": 715,
+    "numeric_summary_median": {
+      "is_canceled": 0.0,
+      "lead_time": 69.0,
+      "arrival_date_year": 2016.0,
+      "arrival_date_week_number": 28.0,
+      "arrival_date_day_of_month": 16.0,
+      "stays_in_weekend_nights": 1.0,
+      "stays_in_week_nights": 2.0,
+      "adults": 2.0,
+      "children": 0.0,
+      "babies": 0.0,
+      "is_repeated_guest": 0.0,
+      "previous_cancellations": 0.0,
+      "previous_bookings_not_canceled": 0.0,
+      "booking_changes": 0.0,
+      "agent": 14.0,
+      "company": 179.0,
+      "days_in_waiting_list": 0.0,
+      "adr": 94.58,
+      "required_car_parking_spaces": 0.0,
+      "total_of_special_requests": 0.0
+    }
+  },
+  "after": {
+    "rows": 86419,
+    "columns": 34,
+    "missing_cells_by_column": {
+      "agent": 11941,
+      "company": 81251
+    },
+    "exact_duplicate_rows": 0,
+    "negative_adr": 0,
+    "zero_guest_bookings": 0,
+    "zero_night_bookings": 0,
+    "numeric_summary_median": {
+      "is_canceled": 0.0,
+      "lead_time": 50.0,
+      "arrival_date_year": 2016.0,
+      "arrival_date_week_number": 27.0,
+      "arrival_date_day_of_month": 16.0,
+      "stays_in_weekend_nights": 1.0,
+      "stays_in_week_nights": 2.0,
+      "adults": 2.0,
+      "children": 0.0,
+      "babies": 0.0,
+      "is_repeated_guest": 0.0,
+      "previous_cancellations": 0.0,
+      "previous_bookings_not_canceled": 0.0,
+      "booking_changes": 0.0,
+      "agent": 14.0,
+      "company": 169.0,
+      "days_in_waiting_list": 0.0,
+      "adr": 99.0,
+      "required_car_parking_spaces": 0.0,
+      "total_of_special_requests": 0.0,
+      "has_agent": 1.0,
+      "has_company": 0.0
+    }
+  },
+  "outliers": {
+    "before_cleaning": {
+      "lead_time": {
+        "lower_fence": -195.0,
+        "upper_fence": 373.0,
+        "n_outliers": 3005,
+        "share_pct": 2.52,
+        "max": 737.0
+      },
+      "adr": {
+        "lower_fence": -15.77,
+        "upper_fence": 211.06,
+        "n_outliers": 3793,
+        "share_pct": 3.18,
+        "max": 5400.0
+      },
+      "stays_in_week_nights": {
+        "lower_fence": -2.0,
+        "upper_fence": 6.0,
+        "n_outliers": 3354,
+        "share_pct": 2.81,
+        "max": 50.0
+      }
+    },
+    "after_cleaning": {
+      "lead_time": {
+        "lower_fence": -157.5,
+        "upper_fence": 294.5,
+        "n_outliers": 2448,
+        "share_pct": 2.83,
+        "max": 709.0
+      },
+      "adr": {
+        "lower_fence": -19.87,
+        "upper_fence": 227.52,
+        "n_outliers": 2479,
+        "share_pct": 2.87,
+        "max": 5400.0
+      },
+      "stays_in_week_nights": {
+        "lower_fence": -3.5,
+        "upper_fence": 8.5,
+        "n_outliers": 1511,
+        "share_pct": 1.75,
+        "max": 50.0
+      }
+    },
+    "adr_99_9th_percentile_all_rows": 335.0,
+    "adr_rows_above_1000": 1
+  },
+  "split": {
+    "split_type": "time-aware (train on earlier arrivals, test on latest arrivals)",
+    "cutoff_arrival_date": "2017-05-03",
+    "train_rows": 69095,
+    "test_rows": 17324,
+    "train_arrival_range": [
+      "2015",
+      "2017"
+    ],
+    "train_cancel_rate": 0.2587,
+    "test_cancel_rate": 0.3481,
+    "dropped_non_feature_columns": [
+      "agent",
+      "assigned_room_type",
+      "company",
+      "reservation_status",
+      "reservation_status_date"
+    ]
+  }
+}

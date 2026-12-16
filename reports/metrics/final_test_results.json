@@ -1,0 +1,115 @@
+{
+  "selected_model": "logistic_regression",
+  "selection_rule": "highest tuned CV roc_auc on training data",
+  "comparison": {
+    "logistic_regression__default": {
+      "model": "Logistic Regression (linear)",
+      "variant": "default",
+      "test": {
+        "roc_auc": 0.8121622950391951,
+        "pr_auc": 0.6847061444917499,
+        "accuracy": 0.699145693835142,
+        "precision": 0.5446516192345436,
+        "recall": 0.8282208588957055,
+        "f1": 0.6571503749506644,
+        "threshold": 0.5
+      }
+    },
+    "logistic_regression__tuned": {
+      "model": "Logistic Regression (linear)",
+      "variant": "tuned",
+      "test": {
+        "roc_auc": 0.8083986595247439,
+        "pr_auc": 0.6758187233452926,
+        "accuracy": 0.6978757792657585,
+        "precision": 0.5434521862392324,
+        "recall": 0.8263969490963357,
+        "f1": 0.65570319694777,
+        "threshold": 0.5
+      }
+    },
+    "random_forest__default": {
+      "model": "Random Forest (bagging)",
+      "variant": "default",
+      "test": {
+        "roc_auc": 0.8051999716391959,
+        "pr_auc": 0.6599329564506377,
+        "accuracy": 0.7389748326021705,
+        "precision": 0.6916433832867666,
+        "recall": 0.4515005803349362,
+        "f1": 0.5463483146067416,
+        "threshold": 0.5
+      }
+    },
+    "random_forest__tuned": {
+      "model": "Random Forest (bagging)",
+      "variant": "tuned",
+      "test": {
+        "roc_auc": 0.8102811306552263,
+        "pr_auc": 0.6725504397808824,
+        "accuracy": 0.6734587854998846,
+        "precision": 0.5180536783162772,
+        "recall": 0.8897363621290002,
+        "f1": 0.6548294587833303,
+        "threshold": 0.5
+      }
+    },
+    "hist_gradient_boosting__default": {
+      "model": "HistGradientBoosting (boosting)",
+      "variant": "default",
+      "test": {
+        "roc_auc": 0.8053464447090664,
+        "pr_auc": 0.6698893431616554,
+        "accuracy": 0.7369545139690603,
+        "precision": 0.61720737913486,
+        "recall": 0.6435085392140607,
+        "f1": 0.6300836106826853,
+        "threshold": 0.5
+      }
+    },
+    "hist_gradient_boosting__tuned": {
+      "model": "HistGradientBoosting (boosting)",
+      "variant": "tuned",
+      "test": {
+        "roc_auc": 0.8146463540898663,
+        "pr_auc": 0.6788010920667801,
+        "accuracy": 0.7379358115908566,
+        "precision": 0.6143580303727566,
+        "recall": 0.6640689769524125,
+        "f1": 0.6382470119521912,
+        "threshold": 0.5
+      }
+    }
+  },
+  "final_raw_score_at_0_5": {
+    "roc_auc": 0.8083986595247439,
+    "pr_auc": 0.6758187233452926,
+    "accuracy": 0.6978757792657585,
+    "precision": 0.5434521862392324,
+    "recall": 0.8263969490963357,
+    "f1": 0.65570319694777,
+    "threshold": 0.5
+  },
+  "final_calibrated_at_selected_threshold": {
+    "roc_auc": 0.8080895625853982,
+    "pr_auc": 0.6647658776949127,
+    "accuracy": 0.7129415839298083,
+    "precision": 0.5627223144415461,
+    "recall": 0.7869341734372409,
+    "f1": 0.6562046318700311,
+    "threshold": 0.3333333333333333
+  },
+  "reliability": {
+    "brier_raw": 0.1931223411816983,
+    "brier_calibrated": 0.16910209214438315,
+    "ece_raw": 0.1523347341739451,
+    "ece_calibrated": 0.031022505212666567,
+    "mean_raw_score_test": 0.5004644963535803,
+    "mean_calibrated_test": 0.371314859624049,
+    "actual_cancel_rate_test": 0.3481297621796352,
+    "calibration_brier_candidates_oof": {
+      "isotonic": 0.14375,
+      "platt": 0.14443
+    }
+  }
+}

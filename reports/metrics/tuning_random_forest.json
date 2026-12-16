@@ -1,0 +1,172 @@
+{
+  "trials": [
+    {
+      "id": 0,
+      "params": {
+        "model__min_samples_leaf": 50,
+        "model__max_features": "sqrt",
+        "model__max_depth": 8
+      },
+      "roc_auc": 0.799982754031471,
+      "roc_auc_std": 0.05216541584332691,
+      "average_precision": 0.6138479912266368,
+      "f1": 0.5580662466548758,
+      "fit_seconds": 4.449254771800019,
+      "cv_seconds": 26.8
+    },
+    {
+      "id": 1,
+      "params": {
+        "model__min_samples_leaf": 20,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      "roc_auc": 0.7952564992368311,
+      "roc_auc_std": 0.05862560614997903,
+      "average_precision": 0.618579463233889,
+      "f1": 0.5288846038924617,
+      "fit_seconds": 5.867453217000002,
+      "cv_seconds": 36.6
+    },
+    {
+      "id": 2,
+      "params": {
+        "model__min_samples_leaf": 1,
+        "model__max_features": 0.5,
+        "model__max_depth": 8
+      },
+      "roc_auc": 0.7587241185824319,
+      "roc_auc_std": 0.06746636934884721,
+      "average_precision": 0.5874977582874725,
+      "f1": 0.522606740489193,
+      "fit_seconds": 14.633695161600007,
+      "cv_seconds": 78.3
+    },
+    {
+      "id": 3,
+      "params": {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": 8
+      },
+      "roc_auc": 0.8006472722254013,
+      "roc_auc_std": 0.049302845928072,
+      "average_precision": 0.6143775264776246,
+      "f1": 0.5432994569297376,
+      "fit_seconds": 5.159168327600014,
+      "cv_seconds": 31.3
+    },
+    {
+      "id": 4,
+      "params": {
+        "model__min_samples_leaf": 1,
+        "model__max_features": 0.3,
+        "model__max_depth": 16
+      },
+      "roc_auc": 0.7575349645820337,
+      "roc_auc_std": 0.06527639190237167,
+      "average_precision": 0.5867821049940611,
+      "f1": 0.48763098831725815,
+      "fit_seconds": 12.529150661800008,
+      "cv_seconds": 69.3
+    },
+    {
+      "id": 5,
+      "params": {
+        "model__min_samples_leaf": 5,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      "roc_auc": 0.7905392545465256,
+      "roc_auc_std": 0.05505197379011994,
+      "average_precision": 0.6130946840420867,
+      "f1": 0.5070498522187857,
+      "fit_seconds": 7.566423579600018,
+      "cv_seconds": 46.3
+    },
+    {
+      "id": 6,
+      "params": {
+        "model__min_samples_leaf": 20,
+        "model__max_features": 0.5,
+        "model__max_depth": 12
+      },
+      "roc_auc": 0.7446943735861089,
+      "roc_auc_std": 0.0651689543575209,
+      "average_precision": 0.583075996201505,
+      "f1": 0.5124968370694307,
+      "fit_seconds": 16.12958475299997,
+      "cv_seconds": 87.5
+    },
+    {
+      "id": 7,
+      "params": {
+        "model__min_samples_leaf": 10,
+        "model__max_features": 0.5,
+        "model__max_depth": 8
+      },
+      "roc_auc": 0.7591767748951839,
+      "roc_auc_std": 0.06756110506197409,
+      "average_precision": 0.590448681785667,
+      "f1": 0.5232439111311209,
+      "fit_seconds": 14.405198930199981,
+      "cv_seconds": 77.1
+    },
+    {
+      "id": 8,
+      "params": {
+        "model__min_samples_leaf": 50,
+        "model__max_features": 0.3,
+        "model__max_depth": null
+      },
+      "roc_auc": 0.7626647298989745,
+      "roc_auc_std": 0.06280297035236777,
+      "average_precision": 0.5965461674147299,
+      "f1": 0.52953939631193,
+      "fit_seconds": 10.980917731600039,
+      "cv_seconds": 60.8
+    },
+    {
+      "id": 9,
+      "params": {
+        "model__min_samples_leaf": 50,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      "roc_auc": 0.7972301970373274,
+      "roc_auc_std": 0.051359543749145135,
+      "average_precision": 0.6144881402058413,
+      "f1": 0.5346842933838974,
+      "fit_seconds": 5.806869962399969,
+      "cv_seconds": 34.9
+    },
+    {
+      "id": 10,
+      "params": {
+        "model__min_samples_leaf": 50,
+        "model__max_features": "sqrt",
+        "model__max_depth": 16
+      },
+      "roc_auc": 0.7949606866656541,
+      "roc_auc_std": 0.052637239951970075,
+      "average_precision": 0.6117613888895057,
+      "f1": 0.5320816958201355,
+      "fit_seconds": 4.8414362583999715,
+      "cv_seconds": 29.9
+    },
+    {
+      "id": 11,
+      "params": {
+        "model__min_samples_leaf": 10,
+        "model__max_features": 0.5,
+        "model__max_depth": 16
+      },
+      "roc_auc": 0.7415219571378281,
+      "roc_auc_std": 0.06713052396843855,
+      "average_precision": 0.5790008260585833,
+      "f1": 0.5055780657422473,
+      "fit_seconds": 16.82861936059994,
+      "cv_seconds": 90.5
+    }
+  ]
+}

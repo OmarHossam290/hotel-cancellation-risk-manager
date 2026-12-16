@@ -1,0 +1,200 @@
+{
+  "target_balance": {
+    "cancel_rate": 0.2766,
+    "n": 86419
+  },
+  "skewness": {
+    "lead_time": 1.43,
+    "adr": 11.44,
+    "stays_in_week_nights": 2.6,
+    "previous_cancellations": 34.19,
+    "booking_changes": 5.08
+  },
+  "kurtosis_excess": {
+    "lead_time": 2.1,
+    "adr": 1038.54
+  },
+  "top_correlations_with_target": {
+    "required_car_parking_spaces": -0.186,
+    "lead_time": 0.183,
+    "adr": 0.122,
+    "total_of_special_requests": -0.122,
+    "booking_changes": -0.093,
+    "is_repeated_guest": -0.084,
+    "adults": 0.082,
+    "total_nights": 0.081
+  },
+  "cancel_rate_by_lead_bucket": {
+    "0-7d": {
+      "mean": 0.085,
+      "size": 17837
+    },
+    "8-30d": {
+      "mean": 0.255,
+      "size": 16208
+    },
+    "31-90d": {
+      "mean": 0.322,
+      "size": 22580
+    },
+    "91-180d": {
+      "mean": 0.351,
+      "size": 18136
+    },
+    "181-365d": {
+      "mean": 0.397,
+      "size": 11098
+    },
+    ">365d": {
+      "mean": 0.409,
+      "size": 560
+    }
+  },
+  "cancel_rate_by_adr_quintile": {
+    "(-0.001, 66.0]": {
+      "mean": 0.177,
+      "size": 17453
+    },
+    "(111.0, 144.0]": {
+      "mean": 0.33,
+      "size": 17304
+    },
+    "(144.0, 5400.0]": {
+      "mean": 0.345,
+      "size": 17228
+    },
+    "(66.0, 89.0]": {
+      "mean": 0.243,
+      "size": 17431
+    },
+    "(89.0, 111.0]": {
+      "mean": 0.289,
+      "size": 17003
+    }
+  },
+  "groupby_summaries": {
+    "deposit_type": {
+      "No Deposit": {
+        "mean": 0.268,
+        "size": 85274
+      },
+      "Non Refund": {
+        "mean": 0.947,
+        "size": 1038
+      },
+      "Refundable": {
+        "mean": 0.243,
+        "size": 107
+      }
+    },
+    "customer_type": {
+      "Contract": {
+        "mean": 0.164,
+        "size": 3118
+      },
+      "Group": {
+        "mean": 0.099,
+        "size": 535
+      },
+      "Transient": {
+        "mean": 0.303,
+        "size": 71230
+      },
+      "Transient-Party": {
+        "mean": 0.152,
+        "size": 11536
+      }
+    },
+    "market_segment": {
+      "Aviation": {
+        "mean": 0.198,
+        "size": 222
+      },
+      "Complementary": {
+        "mean": 0.121,
+        "size": 678
+      },
+      "Corporate": {
+        "mean": 0.122,
+        "size": 4155
+      },
+      "Direct": {
+        "mean": 0.148,
+        "size": 11623
+      },
+      "Groups": {
+        "mean": 0.272,
+        "size": 4891
+      },
+      "Offline TA/TO": {
+        "mean": 0.149,
+        "size": 13746
+      },
+      "Online TA": {
+        "mean": 0.355,
+        "size": 51102
+      },
+      "Undefined": {
+        "mean": 1.0,
+        "size": 2
+      }
+    },
+    "hotel": {
+      "City Hotel": {
+        "mean": 0.302,
+        "size": 52824
+      },
+      "Resort Hotel": {
+        "mean": 0.237,
+        "size": 33595
+      }
+    },
+    "is_repeated_guest": {
+      "0": {
+        "mean": 0.284,
+        "size": 83276
+      },
+      "1": {
+        "mean": 0.082,
+        "size": 3143
+      }
+    }
+  },
+  "vif_raw_numeric": {
+    "stays_in_week_nights": 1.51,
+    "stays_in_weekend_nights": 1.44,
+    "adr": 1.22,
+    "lead_time": 1.14,
+    "children": 1.14,
+    "adults": 1.1,
+    "total_of_special_requests": 1.04,
+    "babies": 1.02,
+    "booking_changes": 1.02,
+    "required_car_parking_spaces": 1.02,
+    "previous_cancellations": 1.0
+  },
+  "time_shift": {
+    "cancel_rate_by_year": {
+      "2015": 0.205,
+      "2016": 0.266,
+      "2017": 0.32
+    },
+    "median_adr_by_year": {
+      "2015": 86.0,
+      "2016": 95.0,
+      "2017": 110.62
+    },
+    "note": "2015 covers only Jul-Dec, so yearly comparisons are partial."
+  },
+  "rare_countries": {
+    "n_countries": 178,
+    "n_rare_below_0_5pct": 157,
+    "share_of_rows_in_rare": 0.0698
+  },
+  "quality_checks_after_cleaning": {
+    "children_plus_babies_without_adults": 0,
+    "adults_zero": 0,
+    "room_changed_reserved_vs_assigned_share_raw": 0.1249
+  },
+  "spearman_leadtime_adr": 0.097
+}

@@ -1,0 +1,490 @@
+{
+  "numeric": {
+    "lead_time": {
+      "label": "Lead time (days from booking to arrival)",
+      "kind": "int",
+      "min": 0,
+      "max": 737,
+      "default": 30
+    },
+    "arrival_date_year": {
+      "label": "Arrival year",
+      "kind": "int",
+      "min": 2015,
+      "max": 2030,
+      "default": 2017
+    },
+    "arrival_date_day_of_month": {
+      "label": "Arrival day of month",
+      "kind": "int",
+      "min": 1,
+      "max": 31,
+      "default": 15
+    },
+    "arrival_date_week_number": {
+      "label": "Arrival ISO week number",
+      "kind": "int",
+      "min": 1,
+      "max": 53,
+      "default": 27
+    },
+    "stays_in_weekend_nights": {
+      "label": "Weekend nights (Sat/Sun)",
+      "kind": "int",
+      "min": 0,
+      "max": 19,
+      "default": 1
+    },
+    "stays_in_week_nights": {
+      "label": "Week nights",
+      "kind": "int",
+      "min": 0,
+      "max": 50,
+      "default": 2
+    },
+    "adults": {
+      "label": "Adults",
+      "kind": "int",
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    "children": {
+      "label": "Children",
+      "kind": "int",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "babies": {
+      "label": "Babies",
+      "kind": "int",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "is_repeated_guest": {
+      "label": "Repeated guest (0/1)",
+      "kind": "int",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "previous_cancellations": {
+      "label": "Previous cancellations",
+      "kind": "int",
+      "min": 0,
+      "max": 30,
+      "default": 0
+    },
+    "previous_bookings_not_canceled": {
+      "label": "Previous bookings not canceled",
+      "kind": "int",
+      "min": 0,
+      "max": 80,
+      "default": 0
+    },
+    "booking_changes": {
+      "label": "Booking changes",
+      "kind": "int",
+      "min": 0,
+      "max": 30,
+      "default": 0
+    },
+    "days_in_waiting_list": {
+      "label": "Days on waiting list",
+      "kind": "int",
+      "min": 0,
+      "max": 400,
+      "default": 0
+    },
+    "adr": {
+      "label": "Average daily rate (price per night, EUR)",
+      "kind": "float",
+      "min": 0,
+      "max": 5400,
+      "default": 100.0
+    },
+    "required_car_parking_spaces": {
+      "label": "Parking spaces requested",
+      "kind": "int",
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    "total_of_special_requests": {
+      "label": "Special requests",
+      "kind": "int",
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    "has_agent": {
+      "label": "Booked through a travel agent",
+      "kind": "flag",
+      "default": 0
+    },
+    "has_company": {
+      "label": "Booked on behalf of a company",
+      "kind": "flag",
+      "default": 0
+    }
+  },
+  "categorical": {
+    "hotel": {
+      "allowed": [
+        "City Hotel",
+        "Resort Hotel"
+      ],
+      "most_common": "City Hotel",
+      "top_counts": {
+        "City Hotel": 41793,
+        "Resort Hotel": 27302
+      }
+    },
+    "meal": {
+      "allowed": [
+        "BB",
+        "FB",
+        "HB",
+        "SC",
+        "Undefined"
+      ],
+      "most_common": "BB",
+      "top_counts": {
+        "BB": 54747,
+        "SC": 6825,
+        "HB": 6797,
+        "Undefined": 433,
+        "FB": 293
+      }
+    },
+    "country": {
+      "allowed": [
+        "ABW",
+        "AGO",
+        "AIA",
+        "ALB",
+        "AND",
+        "ARE",
+        "ARG",
+        "ARM",
+        "ASM",
+        "ATA",
+        "AUS",
+        "AUT",
+        "AZE",
+        "BDI",
+        "BEL",
+        "BEN",
+        "BFA",
+        "BGD",
+        "BGR",
+        "BHR",
+        "BHS",
+        "BIH",
+        "BLR",
+        "BOL",
+        "BRA",
+        "BRB",
+        "BWA",
+        "CAF",
+        "CHE",
+        "CHL",
+        "CHN",
+        "CIV",
+        "CMR",
+        "CN",
+        "COL",
+        "COM",
+        "CPV",
+        "CRI",
+        "CUB",
+        "CYM",
+        "CYP",
+        "CZE",
+        "DEU",
+        "DMA",
+        "DNK",
+        "DOM",
+        "DZA",
+        "ECU",
+        "EGY",
+        "ESP",
+        "EST",
+        "ETH",
+        "FIN",
+        "FRA",
+        "GAB",
+        "GBR",
+        "GEO",
+        "GGY",
+        "GHA",
+        "GIB",
+        "GLP",
+        "GNB",
+        "GRC",
+        "GTM",
+        "GUY",
+        "HKG",
+        "HND",
+        "HRV",
+        "HUN",
+        "IDN",
+        "IMN",
+        "IND",
+        "IRL",
+        "IRN",
+        "IRQ",
+        "ISL",
+        "ISR",
+        "ITA",
+        "JAM",
+        "JEY",
+        "JOR",
+        "JPN",
+        "KAZ",
+        "KEN",
+        "KHM",
+        "KNA",
+        "KOR",
+        "KWT",
+        "LBN",
+        "LBY",
+        "LCA",
+        "LIE",
+        "LKA",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MAC",
+        "MAR",
+        "MCO",
+        "MDG",
+        "MDV",
+        "MEX",
+        "MKD",
+        "MLI",
+        "MLT",
+        "MMR",
+        "MNE",
+        "MOZ",
+        "MRT",
+        "MUS",
+        "MWI",
+        "MYS",
+        "NAM",
+        "NGA",
+        "NIC",
+        "NLD",
+        "NOR",
+        "NPL",
+        "NZL",
+        "OMN",
+        "PAK",
+        "PAN",
+        "PER",
+        "PHL",
+        "PLW",
+        "POL",
+        "PRI",
+        "PRT",
+        "PRY",
+        "PYF",
+        "QAT",
+        "ROU",
+        "RUS",
+        "RWA",
+        "SAU",
+        "SEN",
+        "SGP",
+        "SLV",
+        "SMR",
+        "SRB",
+        "STP",
+        "SUR",
+        "SVK",
+        "SVN",
+        "SWE",
+        "SYC",
+        "SYR",
+        "TGO",
+        "THA",
+        "TJK",
+        "TMP",
+        "TUN",
+        "TUR",
+        "TWN",
+        "TZA",
+        "UGA",
+        "UKR",
+        "URY",
+        "USA",
+        "UZB",
+        "Unknown",
+        "VEN",
+        "VGB",
+        "VNM",
+        "ZAF",
+        "ZMB",
+        "ZWE"
+      ],
+      "most_common": "PRT",
+      "top_counts": {
+        "PRT": 22857,
+        "GBR": 7794,
+        "FRA": 7123,
+        "ESP": 5976,
+        "DEU": 4132,
+        "ITA": 2537,
+        "IRL": 2212,
+        "BRA": 1544,
+        "NLD": 1537,
+        "BEL": 1489,
+        "USA": 1285,
+        "CHE": 1137
+      }
+    },
+    "market_segment": {
+      "allowed": [
+        "Aviation",
+        "Complementary",
+        "Corporate",
+        "Direct",
+        "Groups",
+        "Offline TA/TO",
+        "Online TA",
+        "Undefined"
+      ],
+      "most_common": "Online TA",
+      "top_counts": {
+        "Online TA": 39468,
+        "Offline TA/TO": 11502,
+        "Direct": 9360,
+        "Groups": 4365,
+        "Corporate": 3663,
+        "Complementary": 582,
+        "Aviation": 153,
+        "Undefined": 2
+      }
+    },
+    "distribution_channel": {
+      "allowed": [
+        "Corporate",
+        "Direct",
+        "GDS",
+        "TA/TO",
+        "Undefined"
+      ],
+      "most_common": "TA/TO",
+      "top_counts": {
+        "TA/TO": 54122,
+        "Direct": 10407,
+        "Corporate": 4415,
+        "GDS": 146,
+        "Undefined": 5
+      }
+    },
+    "reserved_room_type": {
+      "allowed": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "L"
+      ],
+      "most_common": "A",
+      "top_counts": {
+        "A": 45893,
+        "D": 13179,
+        "E": 4605,
+        "F": 2181,
+        "G": 1529,
+        "B": 711,
+        "C": 540,
+        "H": 451,
+        "L": 6
+      }
+    },
+    "deposit_type": {
+      "allowed": [
+        "No Deposit",
+        "Non Refund",
+        "Refundable"
+      ],
+      "most_common": "No Deposit",
+      "top_counts": {
+        "No Deposit": 68145,
+        "Non Refund": 861,
+        "Refundable": 89
+      }
+    },
+    "customer_type": {
+      "allowed": [
+        "Contract",
+        "Group",
+        "Transient",
+        "Transient-Party"
+      ],
+      "most_common": "Transient",
+      "top_counts": {
+        "Transient": 55955,
+        "Transient-Party": 10053,
+        "Contract": 2658,
+        "Group": 429
+      }
+    }
+  },
+  "month_field": "arrival_date_month",
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "feature_columns": [
+    "hotel",
+    "lead_time",
+    "arrival_date_year",
+    "arrival_date_month",
+    "arrival_date_week_number",
+    "arrival_date_day_of_month",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "meal",
+    "country",
+    "market_segment",
+    "distribution_channel",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "reserved_room_type",
+    "booking_changes",
+    "deposit_type",
+    "days_in_waiting_list",
+    "customer_type",
+    "adr",
+    "required_car_parking_spaces",
+    "total_of_special_requests",
+    "has_agent",
+    "has_company"
+  ],
+  "model": "logistic_regression",
+  "threshold": 0.3333333333333333,
+  "calibration": "isotonic"
+}

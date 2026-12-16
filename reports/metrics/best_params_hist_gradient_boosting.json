@@ -1,0 +1,13 @@
+{
+  "model": "hist_gradient_boosting",
+  "selection_metric": "roc_auc (time-aware CV, training only)",
+  "best_params": {
+    "model__l2_regularization": 1.382623217936987,
+    "model__learning_rate": 0.07150664592404099,
+    "model__max_iter": 300,
+    "model__max_leaf_nodes": 15,
+    "model__min_samples_leaf": 100
+  },
+  "best_cv_roc_auc": 0.7952238612785373,
+  "n_candidates": 16
+}

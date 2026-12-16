@@ -1,0 +1,9 @@
+{
+  "model": "logistic_regression",
+  "selection_metric": "roc_auc (time-aware CV, training only)",
+  "best_params": {
+    "model__C": 0.0017073967431528124
+  },
+  "best_cv_roc_auc": 0.8183589100407118,
+  "n_candidates": 15
+}
