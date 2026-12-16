@@ -1,0 +1,66 @@
+{
+  "checks_passed": {
+    "1_forbidden_columns_absent": true,
+    "2_train_strictly_before_test": true,
+    "3_no_exact_duplicates_across_split": true,
+    "4a_winsor_bounds_from_train": true,
+    "4b_scaler_mean_from_train": true,
+    "4c_encoder_levels_from_train": true,
+    "6_no_single_feature_near_perfect": true,
+    "7_threshold_rederived_from_train_oof_only": true,
+    "8_selection_rederived_from_cv_only": true
+  },
+  "all_passed": true,
+  "evidence": {
+    "forbidden_columns_present": [],
+    "train_arrival_range": [
+      "2015-07-01",
+      "2017-05-02"
+    ],
+    "test_arrival_range": [
+      "2017-05-03",
+      "2017-08-31"
+    ],
+    "exact_rows_in_both_train_and_test": 0,
+    "winsor_hi_max_abs_diff_vs_train_quantile": 0.0,
+    "scaler_mean_max_abs_diff_vs_train": 0.0,
+    "encoder_categories_subset_of_train": true,
+    "test_rows_with_unseen_category": {
+      "country": 15
+    },
+    "single_feature_auc_top10_train": {
+      "lead_time": 0.6453,
+      "adr": 0.5812,
+      "total_of_special_requests": 0.5775,
+      "distribution_channel": 0.5689,
+      "total_nights": 0.5604,
+      "required_car_parking_spaces": 0.5603,
+      "has_agent": 0.5541,
+      "stays_in_week_nights": 0.5537,
+      "booking_changes": 0.5526,
+      "total_guests": 0.5519
+    },
+    "threshold_recomputed_from_train_oof": 0.3333,
+    "threshold_saved": 0.3333,
+    "calibration_method": "isotonic",
+    "selection_from_cv_scores": {
+      "logistic_regression": 0.8184,
+      "random_forest": 0.8006,
+      "hist_gradient_boosting": 0.7952
+    },
+    "selected_by_rule": "logistic_regression",
+    "selected_saved": "logistic_regression",
+    "test_scoring_events_reporting_only": [
+      "05_final_evaluate: default and tuned models on test (comparison table)",
+      "05_final_evaluate: final model on test (headline metrics)",
+      "08_sensitivity: four data scenarios, each on its own test set",
+      "06_explain and 07_build_app_assets: test rows used only as examples"
+    ],
+    "post_booking_fields_kept": [
+      "booking_changes",
+      "total_of_special_requests",
+      "required_car_parking_spaces"
+    ],
+    "note_post_booking": "These are visible before arrival but can change after the booking. They are kept and disclosed in REPORT.md section 11."
+  }
+}

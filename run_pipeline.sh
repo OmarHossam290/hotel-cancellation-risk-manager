@@ -16,5 +16,6 @@ python scripts/05_final_evaluate.py
 python scripts/06_explain.py
 python scripts/07_build_app_assets.py
 python scripts/08_sensitivity.py
+python scripts/09_leakage_audit.py
 python -m pytest -q tests
 echo "Launch the app with: streamlit run app/app.py"

@@ -52,8 +52,9 @@ Steps are numbered in `scripts/`:
 | `06_explain.py` | SHAP global and local explanations, dependence plots, cross-check with a second model |
 | `07_build_app_assets.py` | Input schema, SHAP background, sample batch for the app |
 | `08_sensitivity.py` | Effect of keeping duplicates and of a random split |
+| `09_leakage_audit.py` | Data-leakage audit (9 checks, evidence saved to `reports/metrics/leakage_audit.json`) |
 
-Tests: `python -m pytest -q tests` (23 tests: cleaning, time split, leakage, pipeline, feature engineering, saved model, validation).
+Tests: `python -m pytest -q tests` (27 tests: cleaning, time split, leakage, pipeline, feature engineering, saved model, validation, leakage).
 
 ## Project structure
 

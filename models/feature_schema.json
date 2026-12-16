@@ -122,11 +122,15 @@
     "has_agent": {
       "label": "Booked through a travel agent",
       "kind": "flag",
+      "min": 0,
+      "max": 1,
       "default": 0
     },
     "has_company": {
       "label": "Booked on behalf of a company",
       "kind": "flag",
+      "min": 0,
+      "max": 1,
       "default": 0
     }
   },

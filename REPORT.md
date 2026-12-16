@@ -162,6 +162,39 @@ before the split, and they learn nothing from the data.
 
 ---
 
+## 4b. Data leakage audit
+
+A dedicated audit (`scripts/09_leakage_audit.py`, evidence in `reports/metrics/leakage_audit.json`, tests in
+`tests/test_leakage.py`) checks each way leakage can enter a project. Every check recomputes its evidence from the
+saved files, so none of the results is a hard-coded claim.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Outcome-revealing and ID columns are not model inputs | PASS. `reservation_status`, `reservation_status_date`, `agent`, `company`, `assigned_room_type`, and the target are absent from the saved model's inputs |
+| 2 | Every test arrival is later than every training arrival | PASS |
+| 3 | No identical booking rows in both train and test | PASS (0 rows). Duplicates are removed before the split, so none can straddle it |
+| 4a | Winsorising bounds equal training-set quantiles | PASS (difference below 1e-6) |
+| 4b | Scaler means equal training-set means | PASS (difference below 1e-6) |
+| 4c | Encoder categories come from the training set | PASS |
+| 6 | No single feature predicts the target almost perfectly (training data) | PASS. Highest single-feature ROC-AUC is 0.645 (lead time) |
+| 7 | Threshold re-derived from training out-of-fold predictions matches the saved threshold | PASS (0.3333) |
+| 8 | Selected model re-derived from training CV scores alone | PASS (logistic regression) |
+
+**Known risks the audit cannot fully resolve** (these are not statistical leakage, but they matter):
+- `booking_changes`, `total_of_special_requests` and `required_car_parking_spaces` are visible before arrival but can
+  change after the booking. They are kept and disclosed (section 11). Whether they are truly known at the moment of
+  scoring is a business question, and only the hotel can answer it.
+- 15 test rows have a country that never appears in training. They are scored in the `infrequent` bucket, and the
+  warning is shown in the app.
+
+**Honest note on the test set.** The test set is not a single one-time check. It was scored several times for
+reporting: once for the default-vs-tuned comparison, once for the headline metrics, and once per scenario in the
+sensitivity analysis. None of these results was used to choose a model, a threshold, or a feature. Selection used
+training CV scores, and the threshold used training out-of-fold predictions. The reported test numbers are still
+unbiased with respect to these decisions, but they are not from a single look.
+
+---
+
 ## 5. Model development
 
 **Three algorithms, meaningfully different.**
@@ -208,7 +241,7 @@ ROC-AUC. This decision was made before the test set was used. The selection rule
 
 ## 6. Evaluation on the untouched test set
 
-The test set (17,324 bookings arriving from 2017-05-03) was used once for the final report.
+The test set (17,324 bookings arriving from 2017-05-03) was used for reporting only. It did not influence any model, threshold or feature choice (see the honest note in section 4b).
 
 **Default versus tuned, all three models** (`14_model_comparison_test.png`):
 
@@ -373,7 +406,7 @@ canceled (calibrated 91%), a low-risk booking that was kept (calibrated below 1%
 **Consistency guard.** On start-up the app compares the feature columns stored in the saved model with those in the
 schema file and refuses to run if they differ. A test also checks this.
 
-**Tested.** 23 automated tests pass (`pytest tests`). The app was tested headlessly: it loads without errors, and a
+**Tested.** 27 automated tests pass (`pytest tests`). The app was tested headlessly: it loads without errors, and a
 sample booking is scored without exceptions. Invalid inputs produce the messages described above.
 
 **Launch locally.**
@@ -413,6 +446,7 @@ defined in `Dockerfile`. It was not built in the development environment, so the
 | Requirement | Where |
 |---|---|
 | Organized source code | `src/`, `scripts/`, `app/`, `tests/` |
+| Data leakage audit | section 4b, `scripts/09_leakage_audit.py`, `tests/test_leakage.py` |
 | Dataset provenance | `DATA_CARD.md` |
 | Environment / dependencies | `requirements.txt`, `Dockerfile` |
 | Written workflow (objectives, EDA findings, cleaning and feature choices) | this report, sections 1 to 4 |
@@ -424,5 +458,5 @@ defined in `Dockerfile`. It was not built in the development environment, so the
 | Short demo | `reports/demo_walkthrough.mp4` (25 s screenshot walkthrough, no narration) and the 3-minute script in `README.md`. A narrated screen recording is still recommended |
 
 **Bonus items delivered:** Docker container, batch dashboard with CSV upload, calibration with reliability analysis,
-sensitivity analysis of two judgment calls, a model cross-check with a second algorithm, automated tests (23), a
+sensitivity analysis of two judgment calls, a model cross-check with a second algorithm, automated tests (27), a data-leakage audit, a
 reproduction script.
