@@ -385,8 +385,9 @@ streamlit run app/app.py
 **Launch in a container (bonus).** `docker build -t hotel-risk . && docker run -p 8501:8501 hotel-risk`. The image is
 defined in `Dockerfile`. It was not built in the development environment, so the first build should be checked.
 
-**Online deployment.** Not performed. Options: push the repository to GitHub and deploy `app/app.py` on Streamlit
-Community Cloud, or deploy the Docker image on any container host. Add the resulting link to this section.
+**Online deployment.** Not yet performed. The project is a Git repository, and `DEPLOY.md` gives the steps for GitHub and Streamlit Community Cloud (entry point `app/app.py`). Add the resulting link to this section once deployed: `https://<your-app-link>`.
+
+**Screenshots.** Screenshots of the running app are in `reports/app_screenshots/`: the booking form, a scored booking, a validation error, the batch dashboard and the About tab.
 
 ---
 
@@ -419,8 +420,8 @@ Community Cloud, or deploy the Docker image on any container host. Add the resul
 | Error analysis, reliability, XAI findings | sections 7, 8, 9 |
 | Saved model | `models/risk_model.joblib` (pipeline + calibrator + threshold) |
 | Working app | `app/app.py` (run locally or via Docker) |
-| Deployment link or launch guide | launch guide in section 10 and `README.md`; link to be added after deployment |
-| Short demo | to be recorded by the author (a suggested script is in `README.md`) |
+| Deployment link or launch guide | launch guide in section 10, `README.md`, and `DEPLOY.md`. Link pending deployment |
+| Short demo | `reports/demo_walkthrough.mp4` (25 s screenshot walkthrough, no narration) and the 3-minute script in `README.md`. A narrated screen recording is still recommended |
 
 **Bonus items delivered:** Docker container, batch dashboard with CSV upload, calibration with reliability analysis,
 sensitivity analysis of two judgment calls, a model cross-check with a second algorithm, automated tests (23), a

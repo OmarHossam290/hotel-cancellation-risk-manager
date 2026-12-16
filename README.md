@@ -75,12 +75,16 @@ data/processed/ cleaned data and splits (generated)
 - Main drivers: lead time, special requests, parking requests, deposit type, market segment, country.
 
 ## Deployment
-The app is ready to deploy but has not been deployed from this project yet. Options:
+The app is ready to deploy but has not been deployed yet. Step-by-step guide: [`DEPLOY.md`](DEPLOY.md). Options:
 - **Streamlit Community Cloud:** push this repository to GitHub, choose `app/app.py` as the entry point, and make sure
   `models/` and `data/sample_batch.csv` are committed.
 - **Container host:** build the Docker image above and run it on any platform that supports containers.
 
 Add the deployed link here once it exists: `https://<your-app-link>`
+
+## Demo
+- Screenshots of every main screen: `reports/app_screenshots/`
+- Short walkthrough video (screenshot slideshow, no narration): `reports/demo_walkthrough.mp4`
 
 ## Suggested 3-minute demo script
 1. Show the problem: front-desk risk of late cancellations (15 s).
