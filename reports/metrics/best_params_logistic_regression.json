@@ -4,6 +4,6 @@
   "best_params": {
     "model__C": 0.0017073967431528124
   },
-  "best_cv_roc_auc": 0.8183589100407118,
+  "best_cv_roc_auc": 0.796584030900878,
   "n_candidates": 15
 }

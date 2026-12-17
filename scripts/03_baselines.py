@@ -31,6 +31,20 @@ def main():
     tag = "eng" if add_eng else "noeng"
     out = dump_json({"model": args.model, "features": "with_engineered" if add_eng else "without_engineered",
                      "cv": res}, f"baseline_{args.model}_{tag}.json")
+    fitted = pipe.fit(X_tr, y_tr)
+    est = fitted.named_steps["model"]
+    n_inputs = int(len(fitted.named_steps["preprocess"].get_feature_names_out()))
+    if args.model == "logistic_regression":
+        complexity = {"model_inputs": n_inputs, "coefficients": int(est.coef_.size) + 1}
+    elif args.model == "random_forest":
+        complexity = {"model_inputs": n_inputs, "trees": len(est.estimators_),
+                      "total_nodes": int(sum(t.tree_.node_count for t in est.estimators_)),
+                      "max_depth": int(max(t.tree_.max_depth for t in est.estimators_))}
+    else:
+        complexity = {"model_inputs": n_inputs, "trees": int(est.n_iter_),
+                      "total_nodes": int(sum(len(p[0].nodes) for p in est._predictors))}
+    dump_json({"model": args.model, "complexity": complexity}, f"complexity_{args.model}_{tag}.json")
+    print("complexity", complexity)
     keys = ["roc_auc", "average_precision", "f1", "precision", "recall", "accuracy", "fit_seconds"]
     s = {k: round(res[k]["mean"], 4) for k in keys}
     print(args.model, tag, s)

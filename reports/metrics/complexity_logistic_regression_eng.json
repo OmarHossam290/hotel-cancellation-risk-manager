@@ -1,0 +1,7 @@
+{
+  "model": "logistic_regression",
+  "complexity": {
+    "model_inputs": 77,
+    "coefficients": 78
+  }
+}

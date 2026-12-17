@@ -6,6 +6,6 @@
     "model__max_features": "sqrt",
     "model__max_depth": 8
   },
-  "best_cv_roc_auc": 0.8006472722254013,
+  "best_cv_roc_auc": 0.7904377023062079,
   "n_candidates": 12
 }

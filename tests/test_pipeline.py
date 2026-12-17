@@ -61,8 +61,8 @@ def test_feature_engineering_values():
                         "arrival_date_day_of_month": 4, "adults": 2, "children": 1, "babies": 0,
                         "stays_in_weekend_nights": 2, "stays_in_week_nights": 2, "adr": 120.0}])
     out = BookingFeatureEngineer().fit_transform(df)
-    assert out.loc[0, "total_guests"] == 3
-    assert out.loc[0, "total_nights"] == 4
+    assert "total_guests" not in out.columns
+    assert "total_nights" not in out.columns
     assert out.loc[0, "weekend_night_share"] == pytest.approx(0.5)
     assert out.loc[0, "is_family"] == 1
     assert out.loc[0, "adr_per_guest"] == pytest.approx(40.0)

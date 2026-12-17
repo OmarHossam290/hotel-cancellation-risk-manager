@@ -29,7 +29,7 @@ def clean(raw: pd.DataFrame, drop_duplicates: bool = True):
     if drop_duplicates:
         df = df[~df.duplicated(keep="first")]
     record("duplicates", "drop exact duplicate rows (keep first)", n, len(df),
-           "No booking_id exists, so identical 32-field rows are treated as duplicates. "
+           "No booking_id exists, so identical 32-field rows are treated as duplicates. They may include real group bookings. "
            "Sensitivity to this choice is reported in REPORT.md.")
 
     n = len(df)
@@ -73,7 +73,7 @@ def clean(raw: pd.DataFrame, drop_duplicates: bool = True):
 
 def drop_non_features(df: pd.DataFrame) -> pd.DataFrame:
     """Remove leakage, identifiers and check-in-only columns."""
-    drop = [c for c in C.LEAKAGE_COLS + C.ID_COLS + C.CHECKIN_ONLY_COLS if c in df.columns]
+    drop = [c for c in C.LEAKAGE_COLS + C.ID_COLS + C.CHECKIN_ONLY_COLS + C.REDUNDANT_COLS if c in df.columns]
     return df.drop(columns=drop)
 
 

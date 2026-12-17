@@ -7,6 +7,7 @@
     "4b_scaler_mean_from_train": true,
     "4c_encoder_levels_from_train": true,
     "6_no_single_feature_near_perfect": true,
+    "9_no_large_group_with_pure_outcome": true,
     "7_threshold_rederived_from_train_oof_only": true,
     "8_selection_rederived_from_cv_only": true
   },
@@ -33,20 +34,21 @@
       "adr": 0.5812,
       "total_of_special_requests": 0.5775,
       "distribution_channel": 0.5689,
-      "total_nights": 0.5604,
-      "required_car_parking_spaces": 0.5603,
       "has_agent": 0.5541,
       "stays_in_week_nights": 0.5537,
       "booking_changes": 0.5526,
-      "total_guests": 0.5519
+      "customer_type": 0.5516,
+      "hotel": 0.5473,
+      "adults": 0.5428
     },
-    "threshold_recomputed_from_train_oof": 0.3333,
-    "threshold_saved": 0.3333,
+    "large_groups_with_pure_outcome": [],
+    "threshold_recomputed_from_train_oof": 0.3131,
+    "threshold_saved": 0.3131,
     "calibration_method": "isotonic",
     "selection_from_cv_scores": {
-      "logistic_regression": 0.8184,
-      "random_forest": 0.8006,
-      "hist_gradient_boosting": 0.7952
+      "logistic_regression": 0.7966,
+      "random_forest": 0.7904,
+      "hist_gradient_boosting": 0.7724
     },
     "selected_by_rule": "logistic_regression",
     "selected_saved": "logistic_regression",
@@ -59,8 +61,8 @@
     "post_booking_fields_kept": [
       "booking_changes",
       "total_of_special_requests",
-      "required_car_parking_spaces"
+      "country"
     ],
-    "note_post_booking": "These are visible before arrival but can change after the booking. They are kept and disclosed in REPORT.md section 11."
+    "note_post_booking": "These are recorded as of the day before arrival and can differ from the values at booking time. They are kept and disclosed in REPORT.md section 11."
   }
 }

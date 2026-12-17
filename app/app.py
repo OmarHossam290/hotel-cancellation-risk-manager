@@ -76,7 +76,7 @@ tab_one, tab_batch, tab_about = st.tabs(["Score one booking", "Reservations risk
 
 # ------------------------------------------------------------------ Tab 1
 with tab_one:
-    st.write("Enter the booking characteristics known at booking time. Fields are checked before scoring.")
+    st.write("Enter the booking as it stands on the day before arrival. Fields are checked before scoring.")
     with st.form("booking_form"):
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -85,7 +85,6 @@ with tab_one:
             month = st.selectbox("Arrival month", schema["months"], index=6)
             day = st.number_input("Arrival day of month", 1, 31, 15)
             year = st.number_input("Arrival year", 2015, 2030, 2017)
-            week = st.number_input("Arrival ISO week number", 1, 53, 29)
             weekend = st.number_input("Weekend nights", 0, 19, 2)
             weeknights = st.number_input("Week nights", 0, 50, 3)
             lead = st.number_input("Lead time (days from booking to arrival)", 0, 737, 120)
@@ -106,7 +105,6 @@ with tab_one:
             segment = st.selectbox(CATEGORICAL_LABELS["market_segment"], schema["categorical"]["market_segment"]["allowed"])
             channel = st.selectbox(CATEGORICAL_LABELS["distribution_channel"], schema["categorical"]["distribution_channel"]["allowed"])
             adr = st.number_input("Average daily rate (EUR per night)", 0.0, 5400.0, 110.0, step=5.0)
-            parking = st.number_input("Parking spaces requested", 0, 8, 0)
             requests = st.number_input("Special requests", 0, 5, 1)
             changes = st.number_input("Booking changes", 0, 30, 0)
             waiting = st.number_input("Days on waiting list", 0, 400, 0)
@@ -119,14 +117,14 @@ with tab_one:
 
     if submitted:
         raw = {"hotel": hotel, "lead_time": lead, "arrival_date_year": year, MONTH_FIELD: month,
-               "arrival_date_day_of_month": day, "arrival_date_week_number": week,
+               "arrival_date_day_of_month": day,
                "stays_in_weekend_nights": weekend, "stays_in_week_nights": weeknights,
                "adults": adults, "children": children, "babies": babies, "meal": meal, "country": country,
                "market_segment": segment, "distribution_channel": channel, "is_repeated_guest": int(repeated),
                "previous_cancellations": prev_c, "previous_bookings_not_canceled": prev_nc,
                "reserved_room_type": room, "deposit_type": deposit, "booking_changes": changes,
                "days_in_waiting_list": waiting, "customer_type": customer, "adr": adr,
-               "required_car_parking_spaces": parking, "total_of_special_requests": requests,
+               "total_of_special_requests": requests,
                "has_agent": int(agent), "has_company": int(company)}
         clean, errors, warnings_ = validate_booking(raw, schema)
         for w in warnings_:
@@ -233,5 +231,6 @@ with tab_about:
 **Limitations**
 - Booking characteristics change over time (price, cancellation rates). Retraining and recalibration are needed as data changes.
 - Country is a strong predictor. It can encode nationality-related patterns, so it must not be used alone to make decisions about guests.
-- `booking_changes`, `special requests` and `parking` can change after booking. The model reads them as they stand when scored.
+- The model is designed to score a booking on the day before arrival. `booking_changes`, `special requests` and `country` can change after the booking is made.
+- Parking requests are excluded: no booking with a parking request was ever canceled, which points to a value recorded at check-in.
 """)

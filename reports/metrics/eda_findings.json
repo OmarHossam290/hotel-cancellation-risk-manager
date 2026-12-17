@@ -1,138 +1,138 @@
 {
   "target_balance": {
-    "cancel_rate": 0.2766,
-    "n": 86419
+    "cancel_rate": 0.2587,
+    "n": 69095
   },
   "skewness": {
-    "lead_time": 1.43,
-    "adr": 11.44,
-    "stays_in_week_nights": 2.6,
-    "previous_cancellations": 34.19,
-    "booking_changes": 5.08
+    "lead_time": 1.63,
+    "adr": 17.39,
+    "stays_in_week_nights": 2.9,
+    "previous_cancellations": 33.27,
+    "booking_changes": 4.93
   },
   "kurtosis_excess": {
-    "lead_time": 2.1,
-    "adr": 1038.54
+    "lead_time": 3.07,
+    "adr": 1748.54
   },
   "top_correlations_with_target": {
-    "required_car_parking_spaces": -0.186,
-    "lead_time": 0.183,
-    "adr": 0.122,
-    "total_of_special_requests": -0.122,
-    "booking_changes": -0.093,
-    "is_repeated_guest": -0.084,
-    "adults": 0.082,
-    "total_nights": 0.081
+    "lead_time": 0.173,
+    "total_of_special_requests": -0.119,
+    "adr": 0.104,
+    "booking_changes": -0.089,
+    "is_repeated_guest": -0.078,
+    "total_nights": 0.078,
+    "adults": 0.077,
+    "previous_cancellations": 0.067
   },
   "cancel_rate_by_lead_bucket": {
     "0-7d": {
-      "mean": 0.085,
-      "size": 17837
+      "mean": 0.083,
+      "size": 15785
     },
     "8-30d": {
-      "mean": 0.255,
-      "size": 16208
+      "mean": 0.248,
+      "size": 13735
     },
     "31-90d": {
-      "mean": 0.322,
-      "size": 22580
+      "mean": 0.313,
+      "size": 19320
     },
     "91-180d": {
-      "mean": 0.351,
-      "size": 18136
+      "mean": 0.337,
+      "size": 12922
     },
     "181-365d": {
-      "mean": 0.397,
-      "size": 11098
+      "mean": 0.37,
+      "size": 7022
     },
     ">365d": {
-      "mean": 0.409,
-      "size": 560
+      "mean": 0.482,
+      "size": 311
     }
   },
   "cancel_rate_by_adr_quintile": {
-    "(-0.001, 66.0]": {
+    "(-0.001, 62.0]": {
       "mean": 0.177,
-      "size": 17453
+      "size": 13839
     },
-    "(111.0, 144.0]": {
-      "mean": 0.33,
-      "size": 17304
+    "(101.25, 131.58]": {
+      "mean": 0.304,
+      "size": 13817
     },
-    "(144.0, 5400.0]": {
-      "mean": 0.345,
-      "size": 17228
+    "(131.58, 5400.0]": {
+      "mean": 0.319,
+      "size": 13818
     },
-    "(66.0, 89.0]": {
-      "mean": 0.243,
-      "size": 17431
+    "(62.0, 81.086]": {
+      "mean": 0.228,
+      "size": 13799
     },
-    "(89.0, 111.0]": {
-      "mean": 0.289,
-      "size": 17003
+    "(81.086, 101.25]": {
+      "mean": 0.265,
+      "size": 13822
     }
   },
   "groupby_summaries": {
     "deposit_type": {
       "No Deposit": {
-        "mean": 0.268,
-        "size": 85274
+        "mean": 0.25,
+        "size": 68145
       },
       "Non Refund": {
-        "mean": 0.947,
-        "size": 1038
+        "mean": 0.937,
+        "size": 861
       },
       "Refundable": {
-        "mean": 0.243,
-        "size": 107
+        "mean": 0.09,
+        "size": 89
       }
     },
     "customer_type": {
       "Contract": {
-        "mean": 0.164,
-        "size": 3118
+        "mean": 0.17,
+        "size": 2658
       },
       "Group": {
-        "mean": 0.099,
-        "size": 535
+        "mean": 0.098,
+        "size": 429
       },
       "Transient": {
-        "mean": 0.303,
-        "size": 71230
+        "mean": 0.283,
+        "size": 55955
       },
       "Transient-Party": {
-        "mean": 0.152,
-        "size": 11536
+        "mean": 0.154,
+        "size": 10053
       }
     },
     "market_segment": {
       "Aviation": {
-        "mean": 0.198,
-        "size": 222
+        "mean": 0.19,
+        "size": 153
       },
       "Complementary": {
-        "mean": 0.121,
-        "size": 678
+        "mean": 0.117,
+        "size": 582
       },
       "Corporate": {
-        "mean": 0.122,
-        "size": 4155
+        "mean": 0.112,
+        "size": 3663
       },
       "Direct": {
-        "mean": 0.148,
-        "size": 11623
+        "mean": 0.139,
+        "size": 9360
       },
       "Groups": {
-        "mean": 0.272,
-        "size": 4891
+        "mean": 0.261,
+        "size": 4365
       },
       "Offline TA/TO": {
-        "mean": 0.149,
-        "size": 13746
+        "mean": 0.139,
+        "size": 11502
       },
       "Online TA": {
-        "mean": 0.355,
-        "size": 51102
+        "mean": 0.338,
+        "size": 39468
       },
       "Undefined": {
         "mean": 1.0,
@@ -141,38 +141,60 @@
     },
     "hotel": {
       "City Hotel": {
-        "mean": 0.302,
-        "size": 52824
+        "mean": 0.289,
+        "size": 41793
       },
       "Resort Hotel": {
-        "mean": 0.237,
-        "size": 33595
+        "mean": 0.213,
+        "size": 27302
       }
     },
     "is_repeated_guest": {
       "0": {
-        "mean": 0.284,
-        "size": 83276
+        "mean": 0.265,
+        "size": 66488
       },
       "1": {
-        "mean": 0.082,
-        "size": 3143
+        "mean": 0.086,
+        "size": 2607
       }
     }
   },
-  "vif_raw_numeric": {
-    "stays_in_week_nights": 1.51,
-    "stays_in_weekend_nights": 1.44,
-    "adr": 1.22,
-    "lead_time": 1.14,
-    "children": 1.14,
-    "adults": 1.1,
-    "total_of_special_requests": 1.04,
-    "babies": 1.02,
-    "booking_changes": 1.02,
-    "required_car_parking_spaces": 1.02,
-    "previous_cancellations": 1.0
+  "vif_model_numeric": {
+    "is_family": 7.3,
+    "children": 7.08,
+    "stays_in_weekend_nights": 6.87,
+    "stays_in_week_nights": 4.77,
+    "adr": 4.4,
+    "weekend_night_share": 4.34,
+    "adr_per_guest": 4.07,
+    "is_weekend_arrival": 3.15,
+    "arrival_dayofweek": 2.76,
+    "adults": 1.89,
+    "has_company": 1.74,
+    "has_agent": 1.64,
+    "babies": 1.59,
+    "previous_bookings_not_canceled": 1.44,
+    "is_repeated_guest": 1.41,
+    "lead_time": 1.22,
+    "previous_cancellations": 1.14,
+    "total_of_special_requests": 1.07,
+    "days_in_waiting_list": 1.04,
+    "booking_changes": 1.04,
+    "arrival_month_num": 1.03,
+    "arrival_date_day_of_month": 1.0
   },
+  "parking_leak_evidence": {
+    "not_requested": {
+      "cancel_rate": 0.2841,
+      "n": 62917
+    },
+    "requested": {
+      "cancel_rate": 0.0,
+      "n": 6178
+    }
+  },
+  "eda_scope": "training split only, except the time-shift figure which uses all rows",
   "time_shift": {
     "cancel_rate_by_year": {
       "2015": 0.205,
@@ -187,14 +209,14 @@
     "note": "2015 covers only Jul-Dec, so yearly comparisons are partial."
   },
   "rare_countries": {
-    "n_countries": 178,
-    "n_rare_below_0_5pct": 157,
-    "share_of_rows_in_rare": 0.0698
+    "n_countries": 167,
+    "n_rare_below_0_5pct": 147,
+    "share_of_rows_in_rare": 0.0722
   },
   "quality_checks_after_cleaning": {
     "children_plus_babies_without_adults": 0,
     "adults_zero": 0,
     "room_changed_reserved_vs_assigned_share_raw": 0.1249
   },
-  "spearman_leadtime_adr": 0.097
+  "spearman_leadtime_adr": 0.074
 }

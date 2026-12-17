@@ -3,90 +3,90 @@
   "background_rows": 800,
   "explained_rows": 2000,
   "top20_global_importance": {
-    "lead_time": 0.6305,
-    "total_of_special_requests": 0.5148,
-    "required_car_parking_spaces": 0.5035,
-    "country=PRT": 0.4831,
-    "segment=Online TA": 0.3769,
-    "segment=Offline TA/TO": 0.1693,
-    "booking_changes": 0.1471,
-    "previous_bookings_not_canceled": 0.1222,
-    "customer=Transient": 0.1019,
-    "previous_cancellations": 0.099,
-    "country=GBR": 0.0706,
-    "arrival_dayofweek": 0.0614,
-    "adr_per_guest": 0.0607,
-    "stays_in_week_nights": 0.059,
-    "hotel=City Hotel": 0.0552,
-    "hotel=Resort Hotel": 0.0552,
-    "customer=Transient-Party": 0.0527,
-    "country=FRA": 0.0513,
-    "meal=SC": 0.0437,
-    "room=A": 0.0421
+    "lead_time": 0.634,
+    "total_of_special_requests": 0.5203,
+    "country=PRT": 0.4638,
+    "segment=Online TA": 0.382,
+    "segment=Offline TA/TO": 0.1815,
+    "booking_changes": 0.1655,
+    "previous_bookings_not_canceled": 0.132,
+    "customer=Transient": 0.1181,
+    "hotel=Resort Hotel": 0.091,
+    "hotel=City Hotel": 0.0908,
+    "previous_cancellations": 0.0902,
+    "stays_in_week_nights": 0.0805,
+    "country=GBR": 0.0716,
+    "arrival_dayofweek": 0.0627,
+    "customer=Transient-Party": 0.0563,
+    "adr_per_guest": 0.0533,
+    "country=FRA": 0.0496,
+    "country=DEU": 0.0437,
+    "is_weekend_arrival": 0.0433,
+    "meal=SC": 0.0427
   },
   "cross_check_model": "hist_gradient_boosting",
   "cross_check_top10_hgb": {
-    "required_car_parking_spaces": 0.9169,
-    "segment=Online TA": 0.7447,
-    "country=PRT": 0.7102,
-    "total_of_special_requests": 0.6001,
-    "lead_time": 0.4732,
-    "adr": 0.2955,
-    "arrival_date_week_number": 0.2531,
-    "customer=Transient": 0.1491,
-    "booking_changes": 0.1461,
-    "segment=Offline TA/TO": 0.1079
+    "segment=Online TA": 0.7755,
+    "country=PRT": 0.716,
+    "total_of_special_requests": 0.6149,
+    "lead_time": 0.4985,
+    "adr": 0.2395,
+    "arrival_month_num": 0.2347,
+    "booking_changes": 0.1615,
+    "previous_bookings_not_canceled": 0.1329,
+    "hotel=City Hotel": 0.1311,
+    "customer=Transient": 0.1061
   },
-  "spearman_rank_agreement_all_features": 0.723,
+  "spearman_rank_agreement_all_features": 0.738,
   "lead_time_shap_vs_value_corr": {
     "logistic": 1.0,
-    "hist_gb": 0.907
+    "hist_gb": 0.894
   },
   "local_examples": {
     "high_risk": {
-      "calibrated_probability": 0.9068,
+      "calibrated_probability": 0.9002,
       "actual_is_canceled": 1,
-      "base_value_logodds": -0.4194,
+      "base_value_logodds": -0.3364,
       "top_contributors": [
-        {
-          "feature": "lead_time",
-          "value": 1.103,
-          "shap_logodds": 0.7727
-        },
         {
           "feature": "country=PRT",
           "value": 1.0,
-          "shap_logodds": 0.7521
+          "shap_logodds": 0.7671
+        },
+        {
+          "feature": "lead_time",
+          "value": 1.103,
+          "shap_logodds": 0.765
         },
         {
           "feature": "total_of_special_requests",
           "value": -0.9,
-          "shap_logodds": 0.427
-        },
-        {
-          "feature": "required_car_parking_spaces",
-          "value": -0.313,
-          "shap_logodds": 0.3541
+          "shap_logodds": 0.4678
         },
         {
           "feature": "segment=Online TA",
           "value": 1.0,
-          "shap_logodds": 0.33
+          "shap_logodds": 0.3496
         },
         {
           "feature": "children",
           "value": 2.088,
-          "shap_logodds": 0.1372
+          "shap_logodds": 0.1425
         },
         {
           "feature": "segment=Offline TA/TO",
           "value": 0.0,
-          "shap_logodds": 0.106
+          "shap_logodds": 0.126
         },
         {
-          "feature": "is_family",
-          "value": 3.102,
-          "shap_logodds": 0.093
+          "feature": "hotel=Resort Hotel",
+          "value": 1.0,
+          "shap_logodds": -0.1234
+        },
+        {
+          "feature": "hotel=City Hotel",
+          "value": 0.0,
+          "shap_logodds": -0.1231
         }
       ],
       "raw_booking": {
@@ -104,117 +104,117 @@
     "low_risk": {
       "calibrated_probability": 0.0,
       "actual_is_canceled": 0,
-      "base_value_logodds": -0.4194,
+      "base_value_logodds": -0.3364,
       "top_contributors": [
         {
           "feature": "previous_bookings_not_canceled",
-          "value": 9.613,
-          "shap_logodds": -3.4362
-        },
-        {
-          "feature": "required_car_parking_spaces",
-          "value": 3.191,
-          "shap_logodds": -2.865
-        },
-        {
-          "feature": "previous_cancellations",
-          "value": 5.508,
-          "shap_logodds": 2.2165
-        },
-        {
-          "feature": "lead_time",
-          "value": -2.097,
-          "shap_logodds": -1.4855
+          "value": 6.29,
+          "shap_logodds": -2.4061
         },
         {
           "feature": "total_of_special_requests",
-          "value": 1.541,
-          "shap_logodds": -0.874
-        },
-        {
-          "feature": "country=PRT",
-          "value": 1.0,
-          "shap_logodds": 0.7521
-        },
-        {
-          "feature": "segment=Online TA",
-          "value": 0.0,
-          "shap_logodds": -0.4749
-        },
-        {
-          "feature": "is_repeated_guest",
-          "value": 5.05,
-          "shap_logodds": -0.2745
-        }
-      ],
-      "raw_booking": {
-        "hotel": "City Hotel",
-        "lead_time": 0,
-        "adr": 95.0,
-        "deposit_type": "No Deposit",
-        "market_segment": "Corporate",
-        "adults": 1,
-        "children": 0,
-        "babies": 0,
-        "total_of_special_requests": 2
-      }
-    },
-    "near_threshold": {
-      "calibrated_probability": 0.3333,
-      "actual_is_canceled": 0,
-      "base_value_logodds": -0.4194,
-      "top_contributors": [
-        {
-          "feature": "lead_time",
-          "value": 1.143,
-          "shap_logodds": 0.8013
+          "value": 2.181,
+          "shap_logodds": -1.2051
         },
         {
           "feature": "booking_changes",
-          "value": 2.715,
-          "shap_logodds": -0.5856
+          "value": 3.542,
+          "shap_logodds": -0.7937
         },
         {
-          "feature": "total_of_special_requests",
-          "value": -0.9,
-          "shap_logodds": 0.427
+          "feature": "lead_time",
+          "value": -0.99,
+          "shap_logodds": -0.751
+        },
+        {
+          "feature": "adr_per_guest",
+          "value": -6.023,
+          "shap_logodds": -0.5181
+        },
+        {
+          "feature": "segment=Online TA",
+          "value": 0.0,
+          "shap_logodds": -0.4495
         },
         {
           "feature": "country=PRT",
           "value": 0.0,
-          "shap_logodds": -0.405
+          "shap_logodds": -0.3757
         },
         {
-          "feature": "customer=Transient",
+          "feature": "meal=SC",
+          "value": 1.0,
+          "shap_logodds": 0.1679
+        }
+      ],
+      "raw_booking": {
+        "hotel": "Resort Hotel",
+        "lead_time": 5,
+        "adr": 0.0,
+        "deposit_type": "No Deposit",
+        "market_segment": "Direct",
+        "adults": 1,
+        "children": 0,
+        "babies": 0,
+        "total_of_special_requests": 3
+      }
+    },
+    "near_threshold": {
+      "calibrated_probability": 0.3131,
+      "actual_is_canceled": 0,
+      "base_value_logodds": -0.3364,
+      "top_contributors": [
+        {
+          "feature": "country=PRT",
           "value": 0.0,
-          "shap_logodds": -0.3734
+          "shap_logodds": -0.3757
         },
         {
-          "feature": "required_car_parking_spaces",
-          "value": -0.313,
-          "shap_logodds": 0.3541
+          "feature": "total_of_special_requests",
+          "value": 0.64,
+          "shap_logodds": -0.3687
         },
         {
           "feature": "segment=Online TA",
           "value": 1.0,
-          "shap_logodds": 0.33
+          "shap_logodds": 0.3496
         },
         {
-          "feature": "country=GBR",
+          "feature": "lead_time",
+          "value": 0.434,
+          "shap_logodds": 0.2804
+        },
+        {
+          "feature": "country=NLD",
           "value": 1.0,
-          "shap_logodds": -0.327
+          "shap_logodds": -0.1754
+        },
+        {
+          "feature": "segment=Offline TA/TO",
+          "value": 0.0,
+          "shap_logodds": 0.126
+        },
+        {
+          "feature": "arrival_dayofweek",
+          "value": -1.486,
+          "shap_logodds": -0.1056
+        },
+        {
+          "feature": "booking_changes",
+          "value": -0.444,
+          "shap_logodds": 0.0946
         }
       ],
       "raw_booking": {
         "hotel": "City Hotel",
-        "lead_time": 188,
-        "adr": 148.5,
+        "lead_time": 59,
+        "adr": 129.2,
         "deposit_type": "No Deposit",
         "market_segment": "Online TA",
         "adults": 2,
-        "children": 1,
+        "children": 0,
         "babies": 0,
-        "total_of_special_requests": 0
+        "total_of_special_requests": 1
       }
     }
   },
@@ -222,17 +222,17 @@
     "lead_time": {
       "raw_p10": 5.0,
       "raw_p90": 255.0,
-      "logodds_change_p10_to_p90": 1.6375
+      "logodds_change_p10_to_p90": 1.6812
     },
     "adr": {
       "raw_p10": 83.16,
       "raw_p90": 214.52,
-      "logodds_change_p10_to_p90": 0.0134
+      "logodds_change_p10_to_p90": -0.0009
     },
     "adr_per_guest": {
       "raw_p10": 42.8,
       "raw_p90": 110.0,
-      "logodds_change_p10_to_p90": 0.1508
+      "logodds_change_p10_to_p90": 0.1237
     }
   }
 }

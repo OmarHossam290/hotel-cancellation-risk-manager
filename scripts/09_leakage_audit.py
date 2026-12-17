@@ -89,6 +89,15 @@ def main():
     results["single_feature_auc_top10_train"] = top
     checks["6_no_single_feature_near_perfect"] = max(flipped.values()) < 0.95
 
+    pure = []
+    for c in X_tr.columns:
+        key = X_tr[c] > 0 if pd.api.types.is_numeric_dtype(X_tr[c]) else X_tr[c]
+        for value, row in y_tr.groupby(key).agg(["mean", "size"]).iterrows():
+            if row["size"] >= 500 and row["mean"] in (0.0, 1.0):
+                pure.append({"column": c, "value": str(value), "rows": int(row["size"]), "cancel_rate": float(row["mean"])})
+    results["large_groups_with_pure_outcome"] = pure
+    checks["9_no_large_group_with_pure_outcome"] = len(pure) == 0
+
     # 7. Threshold must be re-derivable from out-of-fold TRAINING predictions alone.
     # Recompute OOF scores on training data, apply the saved calibrator, pick the best-F1 threshold,
     # and compare with the threshold stored in the model. Test rows are never touched here.
@@ -135,8 +144,8 @@ def main():
     ]
 
     # 9. Post-booking fields: known to change after the booking, flagged for disclosure, not removed
-    results["post_booking_fields_kept"] = ["booking_changes", "total_of_special_requests", "required_car_parking_spaces"]
-    results["note_post_booking"] = ("These are visible before arrival but can change after the booking. "
+    results["post_booking_fields_kept"] = ["booking_changes", "total_of_special_requests", "country"]
+    results["note_post_booking"] = ("These are recorded as of the day before arrival and can differ from the values at booking time. "
                                     "They are kept and disclosed in REPORT.md section 11.")
 
     out = {"checks_passed": {k: bool(v) for k, v in checks.items()},

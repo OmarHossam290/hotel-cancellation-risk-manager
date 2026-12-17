@@ -4,10 +4,12 @@
 - **Dataset:** Hotel Booking Demand (`hotel_bookings.csv`), 119,390 rows, 32 columns.
 - **Original source:** Nuno Antonio, Ana de Almeida and Luis Nunes, "Hotel booking demand datasets", *Data in Brief*, 2019. Published as a Kaggle dataset under the name "Hotel Booking Demand".
 - **Obtained for this project:** The Kaggle download was not reachable from the development environment. The identical file was taken from a public GitHub mirror (TidyTuesday, 2020-02-11, `data/2020/2020-02-11/hotels.csv`, the same 119,390 rows and 32 columns). Its SHA-256 checksum is recorded under Fingerprint.
-- **Licence:** Check the licence shown on the Kaggle dataset page before redistribution. This project does not redistribute the file beyond the local `data/raw/` folder.
+- **Licence:** The source article (Antonio, de Almeida and Nunes, Data in Brief 22, 2019, doi 10.1016/j.dib.2018.11.126) is published under CC BY 4.0. This project does not redistribute the file beyond the local `data/raw/` folder.
 
 ## Collection
 Bookings were exported from the property management systems of a city hotel and a resort hotel in Portugal. The records cover arrivals from 1 July 2015 to 31 August 2017. The dataset documentation describes the fields as booking records, not as a random sample of all hotel bookings.
+
+Data was extracted from the hotels' property management system databases. Variable values are recorded as of the day before arrival.
 
 ## Unit of observation
 One row per booking record. **There is no booking identifier.** This is the reason duplicate detection uses all 32 fields (see REPORT.md section 2).
@@ -16,7 +18,7 @@ One row per booking record. **There is no booking identifier.** This is the reas
 `is_canceled`: 1 if the booking was canceled, 0 otherwise. Balance: 37.0% canceled.
 
 ## Fields used by the model
-Booking characteristics known at booking time, plus the engineered fields described in REPORT.md section 4.
+Booking characteristics as of the day before arrival, plus the engineered fields described in REPORT.md section 4.
 
 ## Fields excluded and why
 | Field | Reason |
@@ -24,6 +26,8 @@ Booking characteristics known at booking time, plus the engineered fields descri
 | `reservation_status`, `reservation_status_date` | Outcome leakage: reveal the target |
 | `agent`, `company` | Identifiers (333 and 352 distinct values). Replaced by `has_agent` and `has_company` |
 | `assigned_room_type` | Known only at check-in |
+| `required_car_parking_spaces` | No booking with a request was canceled |
+| `arrival_date_week_number` | Redundant with the arrival month |
 | `arrival_date_year` | Used only to build date features (not a model input), to avoid learning a calendar trend |
 
 ## Known data issues

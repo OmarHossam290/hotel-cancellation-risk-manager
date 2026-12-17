@@ -5,55 +5,55 @@
         "lead_bucket": "0-7d",
         "n": 2052,
         "actual_cancel_rate": 0.098,
-        "predicted_cancel_rate": 0.071,
-        "accuracy": 0.869,
-        "false_alarm": 0.052,
-        "missed_cancel": 0.079
+        "predicted_cancel_rate": 0.063,
+        "accuracy": 0.868,
+        "false_alarm": 0.048,
+        "missed_cancel": 0.083
       },
       {
         "lead_bucket": "181-365d",
         "n": 4076,
         "actual_cancel_rate": 0.445,
-        "predicted_cancel_rate": 0.639,
-        "accuracy": 0.708,
-        "false_alarm": 0.243,
-        "missed_cancel": 0.049
+        "predicted_cancel_rate": 0.665,
+        "accuracy": 0.675,
+        "false_alarm": 0.272,
+        "missed_cancel": 0.053
       },
       {
         "lead_bucket": "31-90d",
         "n": 3260,
         "actual_cancel_rate": 0.374,
-        "predicted_cancel_rate": 0.504,
-        "accuracy": 0.686,
-        "false_alarm": 0.222,
-        "missed_cancel": 0.092
+        "predicted_cancel_rate": 0.513,
+        "accuracy": 0.663,
+        "false_alarm": 0.238,
+        "missed_cancel": 0.099
       },
       {
         "lead_bucket": "8-30d",
         "n": 2473,
         "actual_cancel_rate": 0.29,
-        "predicted_cancel_rate": 0.243,
-        "accuracy": 0.722,
-        "false_alarm": 0.116,
-        "missed_cancel": 0.162
+        "predicted_cancel_rate": 0.25,
+        "accuracy": 0.711,
+        "false_alarm": 0.125,
+        "missed_cancel": 0.164
       },
       {
         "lead_bucket": "91-180d",
         "n": 5214,
         "actual_cancel_rate": 0.383,
-        "predicted_cancel_rate": 0.643,
-        "accuracy": 0.658,
-        "false_alarm": 0.301,
-        "missed_cancel": 0.041
+        "predicted_cancel_rate": 0.664,
+        "accuracy": 0.629,
+        "false_alarm": 0.326,
+        "missed_cancel": 0.045
       },
       {
         "lead_bucket": ">365d",
         "n": 249,
         "actual_cancel_rate": 0.317,
-        "predicted_cancel_rate": 0.349,
+        "predicted_cancel_rate": 0.357,
         "accuracy": 0.92,
-        "false_alarm": 0.056,
-        "missed_cancel": 0.024
+        "false_alarm": 0.06,
+        "missed_cancel": 0.02
       }
     ],
     "adr_quintile": [
@@ -61,46 +61,46 @@
         "adr_quintile": "Q1 low",
         "n": 3465,
         "actual_cancel_rate": 0.257,
-        "predicted_cancel_rate": 0.363,
-        "accuracy": 0.773,
-        "false_alarm": 0.166,
-        "missed_cancel": 0.061
+        "predicted_cancel_rate": 0.377,
+        "accuracy": 0.762,
+        "false_alarm": 0.179,
+        "missed_cancel": 0.059
       },
       {
         "adr_quintile": "Q2",
         "n": 3478,
         "actual_cancel_rate": 0.337,
-        "predicted_cancel_rate": 0.514,
-        "accuracy": 0.696,
-        "false_alarm": 0.241,
-        "missed_cancel": 0.064
+        "predicted_cancel_rate": 0.533,
+        "accuracy": 0.677,
+        "false_alarm": 0.26,
+        "missed_cancel": 0.063
       },
       {
         "adr_quintile": "Q3",
         "n": 3474,
         "actual_cancel_rate": 0.373,
-        "predicted_cancel_rate": 0.539,
-        "accuracy": 0.672,
-        "false_alarm": 0.247,
+        "predicted_cancel_rate": 0.562,
+        "accuracy": 0.65,
+        "false_alarm": 0.269,
         "missed_cancel": 0.081
       },
       {
         "adr_quintile": "Q4",
         "n": 3446,
         "actual_cancel_rate": 0.363,
-        "predicted_cancel_rate": 0.5,
-        "accuracy": 0.693,
-        "false_alarm": 0.222,
-        "missed_cancel": 0.085
+        "predicted_cancel_rate": 0.517,
+        "accuracy": 0.666,
+        "false_alarm": 0.244,
+        "missed_cancel": 0.09
       },
       {
         "adr_quintile": "Q5 high",
         "n": 3461,
         "actual_cancel_rate": 0.41,
-        "predicted_cancel_rate": 0.518,
-        "accuracy": 0.731,
-        "false_alarm": 0.188,
-        "missed_cancel": 0.081
+        "predicted_cancel_rate": 0.515,
+        "accuracy": 0.698,
+        "false_alarm": 0.204,
+        "missed_cancel": 0.098
       }
     ],
     "market_segment": [
@@ -108,64 +108,64 @@
         "market_segment": "Aviation",
         "n": 69,
         "actual_cancel_rate": 0.217,
-        "predicted_cancel_rate": 0.101,
-        "accuracy": 0.768,
-        "false_alarm": 0.058,
+        "predicted_cancel_rate": 0.116,
+        "accuracy": 0.754,
+        "false_alarm": 0.072,
         "missed_cancel": 0.174
       },
       {
         "market_segment": "Complementary",
         "n": 96,
         "actual_cancel_rate": 0.146,
-        "predicted_cancel_rate": 0.01,
+        "predicted_cancel_rate": 0.031,
         "accuracy": 0.844,
-        "false_alarm": 0.01,
-        "missed_cancel": 0.146
+        "false_alarm": 0.021,
+        "missed_cancel": 0.135
       },
       {
         "market_segment": "Corporate",
         "n": 492,
         "actual_cancel_rate": 0.193,
         "predicted_cancel_rate": 0.165,
-        "accuracy": 0.862,
-        "false_alarm": 0.055,
-        "missed_cancel": 0.083
+        "accuracy": 0.858,
+        "false_alarm": 0.057,
+        "missed_cancel": 0.085
       },
       {
         "market_segment": "Direct",
         "n": 2263,
         "actual_cancel_rate": 0.189,
-        "predicted_cancel_rate": 0.213,
-        "accuracy": 0.792,
-        "false_alarm": 0.116,
-        "missed_cancel": 0.092
+        "predicted_cancel_rate": 0.207,
+        "accuracy": 0.769,
+        "false_alarm": 0.125,
+        "missed_cancel": 0.106
       },
       {
         "market_segment": "Groups",
         "n": 526,
         "actual_cancel_rate": 0.363,
-        "predicted_cancel_rate": 0.394,
-        "accuracy": 0.905,
+        "predicted_cancel_rate": 0.401,
+        "accuracy": 0.913,
         "false_alarm": 0.063,
-        "missed_cancel": 0.032
+        "missed_cancel": 0.025
       },
       {
         "market_segment": "Offline TA/TO",
         "n": 2244,
         "actual_cancel_rate": 0.204,
-        "predicted_cancel_rate": 0.209,
-        "accuracy": 0.899,
-        "false_alarm": 0.053,
-        "missed_cancel": 0.048
+        "predicted_cancel_rate": 0.227,
+        "accuracy": 0.885,
+        "false_alarm": 0.069,
+        "missed_cancel": 0.046
       },
       {
         "market_segment": "Online TA",
         "n": 11634,
         "actual_cancel_rate": 0.415,
-        "predicted_cancel_rate": 0.618,
-        "accuracy": 0.645,
-        "false_alarm": 0.279,
-        "missed_cancel": 0.076
+        "predicted_cancel_rate": 0.636,
+        "accuracy": 0.619,
+        "false_alarm": 0.301,
+        "missed_cancel": 0.08
       }
     ],
     "deposit_type": [
@@ -173,10 +173,10 @@
         "deposit_type": "No Deposit",
         "n": 17129,
         "actual_cancel_rate": 0.341,
-        "predicted_cancel_rate": 0.482,
-        "accuracy": 0.71,
-        "false_alarm": 0.215,
-        "missed_cancel": 0.074
+        "predicted_cancel_rate": 0.496,
+        "accuracy": 0.688,
+        "false_alarm": 0.234,
+        "missed_cancel": 0.079
       },
       {
         "deposit_type": "Non Refund",
@@ -202,94 +202,38 @@
         "hotel": "City Hotel",
         "n": 11031,
         "actual_cancel_rate": 0.351,
-        "predicted_cancel_rate": 0.541,
-        "accuracy": 0.671,
-        "false_alarm": 0.26,
-        "missed_cancel": 0.07
+        "predicted_cancel_rate": 0.563,
+        "accuracy": 0.655,
+        "false_alarm": 0.278,
+        "missed_cancel": 0.067
       },
       {
         "hotel": "Resort Hotel",
         "n": 6293,
         "actual_cancel_rate": 0.342,
-        "predicted_cancel_rate": 0.391,
-        "accuracy": 0.787,
-        "false_alarm": 0.131,
-        "missed_cancel": 0.082
+        "predicted_cancel_rate": 0.393,
+        "accuracy": 0.753,
+        "false_alarm": 0.149,
+        "missed_cancel": 0.098
       }
     ]
   },
   "worst_errors": [
+    {
+      "lead_time": 0,
+      "adr": 190.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Direct",
+      "y": 1,
+      "p": 0.018
+    },
     {
       "lead_time": 1,
       "adr": 65.0,
       "deposit_type": "No Deposit",
       "market_segment": "Corporate",
       "y": 1,
-      "p": 0.003
-    },
-    {
-      "lead_time": 4,
-      "adr": 0.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Complementary",
-      "y": 1,
-      "p": 0.004
-    },
-    {
-      "lead_time": 11,
-      "adr": 146.25,
-      "deposit_type": "No Deposit",
-      "market_segment": "Direct",
-      "y": 1,
-      "p": 0.005
-    },
-    {
-      "lead_time": 31,
-      "adr": 135.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Direct",
-      "y": 1,
-      "p": 0.005
-    },
-    {
-      "lead_time": 0,
-      "adr": 190.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Direct",
-      "y": 1,
-      "p": 0.008
-    },
-    {
-      "lead_time": 0,
-      "adr": 117.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Online TA",
-      "y": 1,
-      "p": 0.008
-    },
-    {
-      "lead_time": 0,
-      "adr": 95.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Aviation",
-      "y": 1,
-      "p": 0.008
-    },
-    {
-      "lead_time": 0,
-      "adr": 190.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Online TA",
-      "y": 1,
-      "p": 0.008
-    },
-    {
-      "lead_time": 1,
-      "adr": 0.0,
-      "deposit_type": "No Deposit",
-      "market_segment": "Complementary",
-      "y": 1,
-      "p": 0.008
+      "p": 0.018
     },
     {
       "lead_time": 1,
@@ -297,12 +241,68 @@
       "deposit_type": "No Deposit",
       "market_segment": "Direct",
       "y": 1,
-      "p": 0.008
+      "p": 0.018
+    },
+    {
+      "lead_time": 1,
+      "adr": 0.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Complementary",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 31,
+      "adr": 135.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Direct",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 11,
+      "adr": 146.25,
+      "deposit_type": "No Deposit",
+      "market_segment": "Direct",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 0,
+      "adr": 190.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Online TA",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 0,
+      "adr": 117.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Online TA",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 4,
+      "adr": 0.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Complementary",
+      "y": 1,
+      "p": 0.018
+    },
+    {
+      "lead_time": 0,
+      "adr": 95.0,
+      "deposit_type": "No Deposit",
+      "market_segment": "Aviation",
+      "y": 1,
+      "p": 0.018
     }
   ],
   "error_counts": {
-    "correct": 12351,
-    "false_alarm": 3688,
-    "missed_cancel": 1285
+    "correct": 11963,
+    "false_alarm": 4005,
+    "missed_cancel": 1356
   }
 }

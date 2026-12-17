@@ -44,6 +44,7 @@ Steps are numbered in `scripts/`:
 
 | Script | Purpose |
 |---|---|
+| `00_data_understanding.py` | Shape, types, unique counts, random records |
 | `01_eda.py` | Univariate, bivariate and multivariate EDA, time-shift and quality checks |
 | `02_prepare_data.py` | Data-quality audit before/after, outlier detection, cleaning, time-aware split |
 | `03_baselines.py` | Default models with time-aware CV, with and without engineered features |
@@ -52,16 +53,16 @@ Steps are numbered in `scripts/`:
 | `06_explain.py` | SHAP global and local explanations, dependence plots, cross-check with a second model |
 | `07_build_app_assets.py` | Input schema, SHAP background, sample batch for the app |
 | `08_sensitivity.py` | Effect of keeping duplicates and of a random split |
-| `09_leakage_audit.py` | Data-leakage audit (9 checks, evidence saved to `reports/metrics/leakage_audit.json`) |
+| `09_leakage_audit.py` | Data-leakage audit (10 checks, evidence saved to `reports/metrics/leakage_audit.json`) |
 
-Tests: `python -m pytest -q tests` (27 tests: cleaning, time split, leakage, pipeline, feature engineering, saved model, validation, leakage).
+Tests: `python -m pytest -q tests` (31 tests: cleaning, time split, leakage, pipeline, feature engineering, saved model, validation).
 
 ## Project structure
 
 ```
 app/            Streamlit application
 src/            config, data cleaning and splits, features, pipelines, validation, schema, risk model
-scripts/        numbered pipeline steps (01 to 08)
+scripts/        numbered pipeline steps (00 to 09)
 tests/          automated tests
 models/         saved model (pipeline + calibrator + threshold), input schema, SHAP background
 reports/        REPORT-supporting figures (reports/figures) and metrics (reports/metrics, JSON + CSV)
@@ -69,11 +70,12 @@ data/raw/       original dataset (not committed; see DATA_CARD.md)
 data/processed/ cleaned data and splits (generated)
 ```
 
-## Key results (test set: bookings arriving after 2017-05-03)
-- Selected model: tuned Logistic Regression (chosen by time-aware CV, not by test).
-- ROC-AUC 0.808, PR-AUC 0.676, F1 0.656 at the chosen threshold of 0.33.
-- Calibrated probabilities: Expected Calibration Error 0.031 (raw score 0.152).
-- Main drivers: lead time, special requests, parking requests, deposit type, market segment, country.
+## Key results (test set: arrivals from 2017-05-03)
+- Selected model: tuned Logistic Regression, chosen by time-aware CV.
+- ROC-AUC 0.786 (below the 0.80 target), PR-AUC 0.640, F1 0.636 at threshold 0.31.
+- Expected Calibration Error 0.030.
+- Main drivers: lead time, special requests, country, market segment.
+- Scores are intended for the day before arrival.
 
 ## Deployment
 The app is ready to deploy but has not been deployed yet. Step-by-step guide: [`DEPLOY.md`](DEPLOY.md). Options:
@@ -90,7 +92,7 @@ Add the deployed link here once it exists: `https://<your-app-link>`
 ## Suggested 3-minute demo script
 1. Show the problem: front-desk risk of late cancellations (15 s).
 2. Enter a long-lead, no-deposit, online-agent booking and press *Score*. Point to the risk and the band (45 s).
-3. Explain the SHAP bars: lead time and missing deposit push risk up, special requests push it down (45 s).
+3. Explain the SHAP bars: point to the largest factors, such as lead time, country and special requests (45 s).
 4. Enter an invalid booking (for example 30 February, or 0 adults) and show the friendly errors (20 s).
 5. Open the dashboard tab, upload `data/sample_batch.csv`, and show the expected cancellations and the highest-risk list (45 s).
 6. Close with the calibration result and the main limitation: time shift and per-segment over-prediction (20 s).

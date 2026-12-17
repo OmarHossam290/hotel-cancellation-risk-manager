@@ -13,20 +13,20 @@ from . import config as C
 CATEGORICAL = ["hotel", "meal", "country", "market_segment", "distribution_channel",
                "reserved_room_type", "deposit_type", "customer_type"]
 
-# Raw or simple encoded booking characteristics (known at booking time).
-BASE_NUMERIC = ["lead_time", "arrival_month_num", "arrival_date_week_number",
+# Raw or simple encoded booking characteristics (as of the day before arrival).
+BASE_NUMERIC = ["lead_time", "arrival_month_num", 
                 "arrival_date_day_of_month", "stays_in_weekend_nights", "stays_in_week_nights",
                 "adults", "children", "babies", "is_repeated_guest", "previous_cancellations",
                 "previous_bookings_not_canceled", "booking_changes", "days_in_waiting_list",
-                "adr", "required_car_parking_spaces", "total_of_special_requests",
+                "adr", "total_of_special_requests",
                 "has_agent", "has_company"]
 
 # Features created by BookingFeatureEngineer (ablation: can be switched off).
-ENGINEERED = ["total_guests", "total_nights", "weekend_night_share", "is_family",
+ENGINEERED = ["weekend_night_share", "is_family",
               "adr_per_guest", "arrival_dayofweek", "is_weekend_arrival"]
 
 # Heavy right-skew: log1p is applied before scaling for linear models.
-SKEWED = ["lead_time", "adr", "adr_per_guest", "total_nights", "total_guests",
+SKEWED = ["lead_time", "adr", "adr_per_guest", 
           "days_in_waiting_list", "previous_cancellations", "previous_bookings_not_canceled",
           "booking_changes", "total_of_special_requests"]
 
@@ -60,8 +60,6 @@ class BookingFeatureEngineer(BaseEstimator, TransformerMixin):
             nights = (X["stays_in_weekend_nights"] + X["stays_in_week_nights"]).astype(float)
             dates = pd.to_datetime(dict(year=X["arrival_date_year"], month=month_num,
                                         day=X["arrival_date_day_of_month"]))
-            X["total_guests"] = guests
-            X["total_nights"] = nights
             X["weekend_night_share"] = np.where(nights > 0, X["stays_in_weekend_nights"] / nights.clip(lower=1), 0.0)
             X["is_family"] = ((X["children"] + X["babies"]) > 0).astype(int)
             X["adr_per_guest"] = X["adr"] / guests.clip(lower=1)

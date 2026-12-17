@@ -134,8 +134,10 @@
     "test_cancel_rate": 0.3481,
     "dropped_non_feature_columns": [
       "agent",
+      "arrival_date_week_number",
       "assigned_room_type",
       "company",
+      "required_car_parking_spaces",
       "reservation_status",
       "reservation_status_date"
     ]

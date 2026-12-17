@@ -8,6 +8,6 @@
     "model__max_leaf_nodes": 15,
     "model__min_samples_leaf": 100
   },
-  "best_cv_roc_auc": 0.7952238612785373,
+  "best_cv_roc_auc": 0.7724302313925119,
   "n_candidates": 16
 }

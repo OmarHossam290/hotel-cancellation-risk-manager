@@ -5,9 +5,11 @@ The raw dataset (`data/raw/`) is not needed to run the app and is excluded from 
 
 ## 1. Put the project on GitHub
 
-The project is already a Git repository with one commit. From the project folder:
+The project is already a Git repository. From the project folder, commit any pending changes and push:
 
 ```bash
+git add -A
+git commit -m "Fix leakage, validation and report"
 git remote add origin https://github.com/<your-username>/hotel-cancellation-risk-manager.git
 git branch -M main
 git push -u origin main

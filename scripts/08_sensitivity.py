@@ -22,9 +22,11 @@ from src.data import clean, drop_non_features, dump_json, load_raw, time_split  
 from src.pipeline import build_pipeline  # noqa: E402
 
 
-def run(dedupe: bool, split: str):
+def run(dedupe: bool, split: str, without=()):
     df, _ = clean(load_raw(), drop_duplicates=dedupe)
-    df = drop_non_features(df)
+    df = drop_non_features(df).drop(columns=list(without))
+    for col in without:
+        df[col] = "masked"
     if split == "time":
         tr, te, _ = time_split(df)
     else:
@@ -49,6 +51,8 @@ def main():
             key = f"{'dedupe' if dedupe else 'keep_duplicates'}__{split}_split"
             out[key] = run(dedupe, split)
             print(key, out[key], flush=True)
+    out["without_country__time_split"] = run(True, "time", without=("country",))
+    print(out["without_country__time_split"])
     dump_json(out, "sensitivity.json")
 
 

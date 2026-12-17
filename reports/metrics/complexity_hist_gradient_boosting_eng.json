@@ -1,0 +1,8 @@
+{
+  "model": "hist_gradient_boosting",
+  "complexity": {
+    "model_inputs": 77,
+    "trees": 300,
+    "total_nodes": 18300
+  }
+}

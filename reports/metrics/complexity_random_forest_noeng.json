@@ -1,0 +1,9 @@
+{
+  "model": "random_forest",
+  "complexity": {
+    "model_inputs": 72,
+    "trees": 200,
+    "total_nodes": 5670990,
+    "max_depth": 61
+  }
+}

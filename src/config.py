@@ -15,7 +15,8 @@ TEST_FRACTION = 0.20      # latest 20% of arrivals (by date) = untouched test se
 N_CV_SPLITS = 5           # TimeSeriesSplit folds inside the training period
 
 # Columns that reveal the outcome (reservation_status == Canceled/No-Show/Check-Out).
-LEAKAGE_COLS = ["reservation_status", "reservation_status_date"]
+LEAKAGE_COLS = ["reservation_status", "reservation_status_date", "required_car_parking_spaces"]
+REDUNDANT_COLS = ["arrival_date_week_number"]
 # Identifier-like columns. Replaced by the has_agent / has_company flags.
 ID_COLS = ["agent", "company"]
 # Only known at check-in, so not part of a booking-time prediction.

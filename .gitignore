@@ -6,3 +6,5 @@ data/processed/
 .venv/
 data/raw/
 *.egg-info/
+
+venv/

@@ -21,13 +21,6 @@
       "max": 31,
       "default": 15
     },
-    "arrival_date_week_number": {
-      "label": "Arrival ISO week number",
-      "kind": "int",
-      "min": 1,
-      "max": 53,
-      "default": 27
-    },
     "stays_in_weekend_nights": {
       "label": "Weekend nights (Sat/Sun)",
       "kind": "int",
@@ -104,13 +97,6 @@
       "min": 0,
       "max": 5400,
       "default": 100.0
-    },
-    "required_car_parking_spaces": {
-      "label": "Parking spaces requested",
-      "kind": "int",
-      "min": 0,
-      "max": 8,
-      "default": 0
     },
     "total_of_special_requests": {
       "label": "Special requests",
@@ -463,7 +449,6 @@
     "lead_time",
     "arrival_date_year",
     "arrival_date_month",
-    "arrival_date_week_number",
     "arrival_date_day_of_month",
     "stays_in_weekend_nights",
     "stays_in_week_nights",
@@ -483,12 +468,11 @@
     "days_in_waiting_list",
     "customer_type",
     "adr",
-    "required_car_parking_spaces",
     "total_of_special_requests",
     "has_agent",
     "has_company"
   ],
   "model": "logistic_regression",
-  "threshold": 0.3333333333333333,
+  "threshold": 0.3131115459882583,
   "calibration": "isotonic"
 }

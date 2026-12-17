@@ -47,7 +47,7 @@ def main():
     Z_ex = pd.DataFrame(pre.transform(ex), columns=names)
 
     if selected == "logistic_regression":
-        explainer = shap.LinearExplainer(est, Z_bg)
+        explainer = shap.LinearExplainer(est, shap.maskers.Independent(Z_bg, max_samples=800))
     else:
         explainer = shap.TreeExplainer(est)
     sv = explainer.shap_values(Z_ex)

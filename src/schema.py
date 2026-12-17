@@ -16,7 +16,6 @@ NUMERIC_SPEC = {
     "lead_time": dict(label="Lead time (days from booking to arrival)", kind="int", min=0, max=737, default=30),
     "arrival_date_year": dict(label="Arrival year", kind="int", min=2015, max=2030, default=2017),
     "arrival_date_day_of_month": dict(label="Arrival day of month", kind="int", min=1, max=31, default=15),
-    "arrival_date_week_number": dict(label="Arrival ISO week number", kind="int", min=1, max=53, default=27),
     "stays_in_weekend_nights": dict(label="Weekend nights (Sat/Sun)", kind="int", min=0, max=19, default=1),
     "stays_in_week_nights": dict(label="Week nights", kind="int", min=0, max=50, default=2),
     "adults": dict(label="Adults", kind="int", min=1, max=10, default=2),
@@ -28,7 +27,6 @@ NUMERIC_SPEC = {
     "booking_changes": dict(label="Booking changes", kind="int", min=0, max=30, default=0),
     "days_in_waiting_list": dict(label="Days on waiting list", kind="int", min=0, max=400, default=0),
     "adr": dict(label="Average daily rate (price per night, EUR)", kind="float", min=0, max=5400, default=100.0),
-    "required_car_parking_spaces": dict(label="Parking spaces requested", kind="int", min=0, max=8, default=0),
     "total_of_special_requests": dict(label="Special requests", kind="int", min=0, max=5, default=0),
     "has_agent": dict(label="Booked through a travel agent", kind="flag", min=0, max=1, default=0),
     "has_company": dict(label="Booked on behalf of a company", kind="flag", min=0, max=1, default=0),
@@ -50,8 +48,16 @@ def load_schema(path: Path = SCHEMA_PATH) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def _is_blank(value):
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    return bool(pd.isna(value))
+
+
 def _to_number(value, kind):
-    if value is None or (isinstance(value, str) and value.strip() == ""):
+    if _is_blank(value):
         return None
     try:
         v = float(value)
@@ -59,7 +65,9 @@ def _to_number(value, kind):
         return "NOT_A_NUMBER"
     if not np.isfinite(v):
         return "NOT_A_NUMBER"
-    return int(round(v)) if kind in ("int", "flag") else v
+    if kind in ("int", "flag"):
+        return int(v) if v.is_integer() else "NOT_AN_INTEGER"
+    return v
 
 
 def validate_booking(raw: dict, schema: dict):
@@ -74,6 +82,9 @@ def validate_booking(raw: dict, schema: dict):
             continue
         if v == "NOT_A_NUMBER":
             errors.append(f"'{label}' must be a number, got '{raw.get(field)}'.")
+            continue
+        if v == "NOT_AN_INTEGER":
+            errors.append(f"'{label}' must be a whole number, got '{raw.get(field)}'.")
             continue
         if v < spec["min"] or v > spec["max"]:
             errors.append(f"'{label}' must be between {spec['min']} and {spec['max']} (got {v}).")
@@ -103,10 +114,13 @@ def validate_booking(raw: dict, schema: dict):
     if "adr" in clean and clean["adr"] > 1000:
         warnings.append("The price per night is unusually high. The model is less reliable for prices above 1,000.")
 
+    if clean.get("arrival_date_year", 0) > 2017:
+        warnings.append("The model was trained on arrivals from 2015 to 2017. Estimates for later years are less reliable.")
+
     cat_values = schema["categorical"]
     for field in CATEGORICAL_FIELDS:
         v = raw.get(field)
-        if v is None or str(v).strip() == "":
+        if _is_blank(v):
             errors.append(f"'{CATEGORICAL_LABELS[field]}' is required.")
             continue
         v = str(v).strip()
@@ -121,15 +135,6 @@ def validate_booking(raw: dict, schema: dict):
     # Make the record match the exact feature columns the pipeline was trained on (engineered inside)
     clean["arrival_date_year"] = int(clean["arrival_date_year"])
     return clean, errors, warnings
-
-
-def record_to_frame(clean: dict, feature_columns: list) -> pd.DataFrame:
-    df = pd.DataFrame([clean])
-    missing = [c for c in feature_columns if c not in df.columns and c not in
-               ("total_guests", "total_nights")]
-    if missing:
-        raise ValueError(f"Missing model inputs: {missing}")
-    return df
 
 
 def validate_batch(df: pd.DataFrame, schema: dict):

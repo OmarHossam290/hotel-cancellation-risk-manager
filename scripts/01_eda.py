@@ -15,7 +15,8 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor  # no
 from statsmodels.tools.tools import add_constant  # noqa: E402
 
 from src import config as C  # noqa: E402
-from src.data import dump_json, load_raw, clean  # noqa: E402
+from src.features import BookingFeatureEngineer, numeric_features  # noqa: E402
+from src.data import dump_json, load_raw, clean, time_split  # noqa: E402
 
 sns.set_theme(style="whitegrid", context="notebook")
 FIG = C.FIG_DIR
@@ -32,7 +33,9 @@ def save(fig, name):
 
 def main():
     raw = load_raw()
-    df, _ = clean(raw)
+    full, _ = clean(raw)
+    df = time_split(full)[0].copy()
+    full["arrival_month_num"] = full["arrival_date_month"].map({m: i for i, m in enumerate(MONTHS, 1)})
     df["arrival_month_num"] = df["arrival_date_month"].map({m: i for i, m in enumerate(MONTHS, 1)})
     findings = {}
 
@@ -81,7 +84,7 @@ def main():
     # ---------- 03.B Bivariate ----------
     num_cols = ["lead_time", "adr", "total_nights", "adults", "children", "babies",
                 "booking_changes", "days_in_waiting_list", "previous_cancellations",
-                "is_repeated_guest", "required_car_parking_spaces", "total_of_special_requests",
+                "is_repeated_guest", "total_of_special_requests",
                 "arrival_month_num", C.TARGET]
     df_num = df.assign(total_nights=df.stays_in_week_nights + df.stays_in_weekend_nights)
     corr = df_num[num_cols].corr(numeric_only=True)
@@ -130,16 +133,18 @@ def main():
     save(fig, "08_groupby_deposit_segment.png")
 
     # ---------- 03.C Multivariate & quality ----------
-    numeric_for_vif = ["lead_time", "adr", "stays_in_weekend_nights", "stays_in_week_nights",
-                       "adults", "children", "babies", "booking_changes", "total_of_special_requests",
-                       "required_car_parking_spaces", "previous_cancellations"]
-    X = add_constant(df[numeric_for_vif].astype(float))
+    model_numeric = BookingFeatureEngineer().fit_transform(df)[numeric_features(True)].astype(float)
+    X = add_constant(model_numeric)
     vif = pd.Series({c: variance_inflation_factor(X.values, i) for i, c in enumerate(X.columns) if c != "const"})
-    findings["vif_raw_numeric"] = vif.round(2).sort_values(ascending=False).to_dict()
+    findings["vif_model_numeric"] = vif.round(2).sort_values(ascending=False).to_dict()
+    parking = df.groupby(df["required_car_parking_spaces"] > 0)[C.TARGET].agg(["mean", "size"])
+    findings["parking_leak_evidence"] = {("requested" if k else "not_requested"): {"cancel_rate": round(float(r["mean"]), 4), "n": int(r["size"])}
+                                          for k, r in parking.iterrows()}
+    findings["eda_scope"] = "training split only, except the time-shift figure which uses all rows"
 
     # Time shift: monthly cancel rate and median ADR
-    df["ym"] = pd.to_datetime(dict(year=df.arrival_date_year, month=df.arrival_month_num, day=1))
-    monthly = df.groupby("ym").agg(cancel_rate=(C.TARGET, "mean"), median_adr=("adr", "median"),
+    full["ym"] = pd.to_datetime(dict(year=full.arrival_date_year, month=full.arrival_month_num, day=1))
+    monthly = full.groupby("ym").agg(cancel_rate=(C.TARGET, "mean"), median_adr=("adr", "median"),
                                    median_lead=("lead_time", "median"), n=(C.TARGET, "size"))
     fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
     axes[0].plot(monthly.index, monthly["cancel_rate"], marker="o", color="#e11d48")
@@ -152,8 +157,8 @@ def main():
     axes[2].legend()
     save(fig, "09_time_shift_monthly.png")
     findings["time_shift"] = {
-        "cancel_rate_by_year": df.groupby("arrival_date_year")[C.TARGET].mean().round(3).to_dict(),
-        "median_adr_by_year": df.groupby("arrival_date_year")["adr"].median().round(2).to_dict(),
+        "cancel_rate_by_year": full.groupby("arrival_date_year")[C.TARGET].mean().round(3).to_dict(),
+        "median_adr_by_year": full.groupby("arrival_date_year")["adr"].median().round(2).to_dict(),
         "note": "2015 covers only Jul-Dec, so yearly comparisons are partial.",
     }
 

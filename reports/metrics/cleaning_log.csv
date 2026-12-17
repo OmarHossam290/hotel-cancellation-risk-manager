@@ -1,5 +1,5 @@
 step,action,rows_before,rows_after,reason
-duplicates,drop exact duplicate rows (keep first),119390,87396,"No booking_id exists, so identical 32-field rows are treated as duplicates. Sensitivity to this choice is reported in REPORT.md."
+duplicates,drop exact duplicate rows (keep first),119390,87396,"No booking_id exists, so identical 32-field rows are treated as duplicates. They may include real group bookings. Sensitivity to this choice is reported in REPORT.md."
 invalid_guests,"drop bookings with 0 adults, 0 children and 0 babies",87396,87230,A reservation without any guest is not a valid booking.
 invalid_combination,drop bookings with children/babies but 0 adults,87230,87011,Children or babies cannot check in or book without an adult. This is an invalid combination.
 invalid_nights,drop bookings with 0 total nights,87011,86420,Zero-night stays are data-entry artifacts and cannot be priced.
