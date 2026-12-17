@@ -1,6 +1,10 @@
 # Hotel Cancellation Risk Manager: Project Report
 
-Omar Hossam Mohamed | ID 692400290 | Group G2
+- Omar Hossam Mohamed | ID 692400290 | Group G1
+- Moaz Mohamed Abdelrahman | ID 692400231 | Group G1
+- Seif Alaa Eldin Khaled | ID 692400291 | Group G1
+- Mostafa Ahmed Ali | ID 692400295 | Group G1
+- Ahmed Abdelrahman | ID 692400223 | Group G1
 
 ## 1. Problem definition and data understanding
 
