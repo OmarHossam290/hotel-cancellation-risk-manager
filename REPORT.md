@@ -227,7 +227,7 @@ The linear model and the boosting model rank features similarly (Spearman 0.74).
 
 The Streamlit app (`app/app.py`) has a single-booking form with validation and explanation, a CSV risk dashboard, and an About tab. It rejects missing values, non-whole counts, impossible dates and out-of-range values, and warns about unseen categories and years after 2017.
 
-Run locally: `pip install -r requirements.txt` then `streamlit run app/app.py`. Online deployment has not been done yet; see `DEPLOY.md`. The Dockerfile has not been built. Screenshots are in `reports/app_screenshots/`.
+Run locally: `pip install -r requirements.txt` then `streamlit run app/app.py`. The app is deployed at https://omar-hotel-cancellation-risk.streamlit.app (steps in DEPLOY.md). The Dockerfile has not been built. Screenshots are in `reports/app_screenshots/`.
 
 ## 11. Limitations
 

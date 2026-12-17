@@ -78,12 +78,12 @@ data/processed/ cleaned data and splits (generated)
 - Scores are intended for the day before arrival.
 
 ## Deployment
-The app is ready to deploy but has not been deployed yet. Step-by-step guide: [`DEPLOY.md`](DEPLOY.md). Options:
+The app is deployed at https://omar-hotel-cancellation-risk.streamlit.app. Step-by-step guide: [`DEPLOY.md`](DEPLOY.md). Options:
 - **Streamlit Community Cloud:** push this repository to GitHub, choose `app/app.py` as the entry point, and make sure
   `models/` and `data/sample_batch.csv` are committed.
 - **Container host:** build the Docker image above and run it on any platform that supports containers.
 
-Add the deployed link here once it exists: `https://<your-app-link>`
+Live app: https://omar-hotel-cancellation-risk.streamlit.app
 
 ## Demo
 - Screenshots of every main screen: `reports/app_screenshots/`
